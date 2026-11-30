@@ -149,30 +149,53 @@ $releaseArchiveName = 'Win11Debloat.zip'
 $releaseChecksumsName = 'SHA256SUMS'
 $expectedArchiveHash = $null
 
+$repoOwner = 'tbaostun-rgb'
+$repoName = 'Win11Debloat-Pro'
+$masterArchiveUri = "https://github.com/$repoOwner/$repoName/archive/refs/heads/master.zip"
+
 # Download Win11Debloat from GitHub as a zip archive.
 try {
     if ($Dev) {
         Write-Output "> Downloading development version of Win11Debloat..."
-        $sourceUri = "https://github.com/Raphire/Win11Debloat/archive/refs/heads/master.zip"
+        $sourceUri = $masterArchiveUri
     } else {
         Write-Output "> Downloading Win11Debloat..."
-        $release = Invoke-RestMethod https://api.github.com/repos/Raphire/Win11Debloat/releases/latest
-        $sourceUri = $release.zipball_url
-
-        $archiveAsset = @($release.assets | Where-Object { $_.name -ceq $releaseArchiveName }) | Select-Object -First 1
-        $checksumsAsset = @($release.assets | Where-Object { $_.name -ceq $releaseChecksumsName }) | Select-Object -First 1
-        if ($archiveAsset -and $checksumsAsset) {
-            $checksumsPath = Join-Path $tempRootPath 'win11debloat.sha256sums'
-            Invoke-RestMethod $checksumsAsset.browser_download_url -OutFile $checksumsPath
-            $expectedArchiveHash = Get-ExpectedFileHash ([System.IO.File]::ReadAllText($checksumsPath)) $releaseArchiveName
-            Remove-Item $checksumsPath -Force
-            if (-not $expectedArchiveHash) {
-                throw "$releaseChecksumsName does not list $releaseArchiveName."
-            }
-            $sourceUri = $archiveAsset.browser_download_url
+        $release = $null
+        try {
+            $release = Invoke-RestMethod "https://api.github.com/repos/$repoOwner/$repoName/releases/latest"
         }
-        else {
-            Write-Warning 'This release does not publish both Win11Debloat.zip and SHA256SUMS. Downloading the source archive without SHA-256 verification.'
+        catch {
+            $statusCode = $null
+            if ($_.Exception.Response -and $null -ne $_.Exception.Response.StatusCode) {
+                $statusCode = [int]$_.Exception.Response.StatusCode
+            }
+            if ($statusCode -eq 404 -or $_.Exception.Message -match '\b404\b') {
+                Write-Warning "No GitHub release found for $repoOwner/$repoName; falling back to the master branch."
+                $sourceUri = $masterArchiveUri
+            }
+            else {
+                throw
+            }
+        }
+
+        if ($release) {
+            $sourceUri = $release.zipball_url
+
+            $archiveAsset = @($release.assets | Where-Object { $_.name -ceq $releaseArchiveName }) | Select-Object -First 1
+            $checksumsAsset = @($release.assets | Where-Object { $_.name -ceq $releaseChecksumsName }) | Select-Object -First 1
+            if ($archiveAsset -and $checksumsAsset) {
+                $checksumsPath = Join-Path $tempRootPath 'win11debloat.sha256sums'
+                Invoke-RestMethod $checksumsAsset.browser_download_url -OutFile $checksumsPath
+                $expectedArchiveHash = Get-ExpectedFileHash ([System.IO.File]::ReadAllText($checksumsPath)) $releaseArchiveName
+                Remove-Item $checksumsPath -Force
+                if (-not $expectedArchiveHash) {
+                    throw "$releaseChecksumsName does not list $releaseArchiveName."
+                }
+                $sourceUri = $archiveAsset.browser_download_url
+            }
+            else {
+                Write-Warning 'This release does not publish both Win11Debloat.zip and SHA256SUMS. Downloading the source archive without SHA-256 verification.'
+            }
         }
     }
     Invoke-RestMethod $sourceUri -OutFile $tempArchivePath

@@ -335,5 +335,20 @@
   "StartMenuWhatIfRemovedDefaultProfile": "[模拟运行] 将移除默认用户配置文件中的 start2.bin。",
   "StartMenuRemovedDefaultProfile": "已移除默认用户配置文件中的 start2.bin。",
   "StartMenuRemoveFailedDefaultProfile": "移除默认用户配置文件中的 start2.bin 失败。{0}",
-  "StartMenuNoUserLocationsFound": "未找到任何用户的开始菜单位置。"
+  "StartMenuNoUserLocationsFound": "未找到任何用户的开始菜单位置。",
+  "SoftwareInstallTabHeader": "安装软件",
+  "SoftwareInstallTitle": "安装软件",
+  "SoftwareInstallSubtitle": "选择要通过 WinGet 静默安装的常用软件",
+  "NavProgressSoftwareInstall": "安装软件",
+  "SoftwareSelectAll": "全选",
+  "SoftwareClearSelection": "清空选择",
+  "SoftwareSearchPlaceholder": "搜索软件...",
+  "SoftwareTableHeaderName": "名称",
+  "SoftwareTableHeaderCategory": "分类",
+  "SoftwareTableHeaderDescription": "描述",
+  "SoftwareTableHeaderPackageId": "软件包 ID",
+  "SoftwareSelectionStatusSelected_other": "已选择安装 {0} 个软件",
+  "DeployChangeInstallSoftware_other": "安装 {0} 个软件",
+  "ApplyingSoftwareInstall": "正在安装所选软件...",
+  "InstallingSoftwareSubStep": "正在安装 {0}（{1}/{2}）"
 }

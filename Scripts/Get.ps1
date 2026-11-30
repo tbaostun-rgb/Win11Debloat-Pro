@@ -17,6 +17,7 @@ param (
     [switch]$RunSavedSettings,
     [string]$Config,
     [string]$Apps,
+    [string]$InstallApps,
     [string]$AppRemovalTarget,
     [switch]$RemoveApps,
     [switch]$RemoveGamingApps,

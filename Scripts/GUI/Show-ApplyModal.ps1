@@ -116,7 +116,7 @@ function Show-ApplyModal {
         try {
             Invoke-AllChanges
 
-            $failureCount = [int]$script:FeatureFailures + [int]$script:AppRemovalFailures
+            $failureCount = [int]$script:FeatureFailures + [int]$script:AppRemovalFailures + [int]$script:AppInstallFailures
             $appRemovalVerificationUnavailable = [bool]$script:AppRemovalVerificationUnavailable
             
             # Restart explorer if requested

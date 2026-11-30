@@ -116,6 +116,13 @@ function New-Overview {
         $changesList += Get-Translation -Key 'DeployChangeRemoveApps' -Count $selectedAppsCount -FormatArgs @($selectedAppsCount)
     }
 
+    if ($Window -and (Get-Command Get-SelectedSoftwarePackages -ErrorAction SilentlyContinue)) {
+        $selectedSoftwareCount = @(Get-SelectedSoftwarePackages -Window $Window).Count
+        if ($selectedSoftwareCount -gt 0) {
+            $changesList += Get-Translation -Key 'DeployChangeInstallSoftware' -Count $selectedSoftwareCount -FormatArgs @($selectedSoftwareCount)
+        }
+    }
+
     foreach ($tweakAction in @(Get-PendingTweakActions -Window $Window -ShowAppliedTweaksMode:$showAppliedTweaksMode)) {
         $changesList += $tweakAction.Label
     }

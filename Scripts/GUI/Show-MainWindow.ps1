@@ -183,7 +183,7 @@ function Show-MainWindow {
     $importConfigBtn.Add_Click({
         try {
             Import-Configuration -Owner $window -UsesDarkMode (Get-AppUsesDarkMode) -AppsPanel $appsPanel -UiControlMappings $script:UiControlMappings -UserSelectionCombo $userSelectionCombo -OtherUsernameTextBox $otherUsernameTextBox -OnAppsImported { Update-AppSelectionStatus -AppsPanel $appsPanel -AppSelectionStatus $appSelectionStatus -AppRemovalScopeCombo $appRemovalScopeCombo -AppRemovalScopeSection $appRemovalScopeSection -AppRemovalScopeDescription $appRemovalScopeDescription -UserSelectionCombo $userSelectionCombo; Update-AppPresetStates -AppsPanel $appsPanel } -OnImportCompleted {
-                $tabControl.SelectedIndex = 3
+                $tabControl.SelectedIndex = $tabControl.Items.Count - 1
                 Update-NavigationButtons -Window $window -TabControl $tabControl
                 $window.Dispatcher.BeginInvoke([System.Windows.Threading.DispatcherPriority]::Loaded, [action]{
                     Show-Bubble -TargetControl $reviewChangesBtn -Message (Get-Translation -Key 'BubbleViewChanges')
@@ -518,6 +518,13 @@ function Show-MainWindow {
                 $tweakSearchBox.Focus()
                 $e.Handled = $true
             }
+            elseif ($tabControl.SelectedIndex -eq 3) {
+                $softwareSearchBox = $window.FindName('SoftwareSearchBox')
+                if ($softwareSearchBox) {
+                    $softwareSearchBox.Focus()
+                    $e.Handled = $true
+                }
+            }
         }
     })
 
@@ -642,7 +649,7 @@ function Show-MainWindow {
             Invoke-AppPreset -AppsPanel $appsPanel -MatchFilter { param($c) $c.SelectedByDefault -eq $true } -Exclusive
         }
 
-        $tabControl.SelectedIndex = 3
+        $tabControl.SelectedIndex = $tabControl.Items.Count - 1
         Invoke-NavigationUpdate
 
         $window.Dispatcher.BeginInvoke([System.Windows.Threading.DispatcherPriority]::Loaded, [action]{
@@ -689,6 +696,13 @@ function Show-MainWindow {
             Add-Parameter 'AppRemovalTarget' $scopeTarget
         }
 
+        # Software Install - collect selected packages
+        $selectedSoftware = @(Get-SelectedSoftwarePackages -Window $window)
+        $hasSoftwareSelection = ($selectedSoftware.Count -gt 0)
+        if ($hasSoftwareSelection) {
+            Add-Parameter 'InstallApps' ($selectedSoftware -join ',')
+        }
+
         # Apply dynamic tweaks
         foreach ($tweakAction in @(Get-PendingTweakActions -Window $window -ShowAppliedTweaksMode:$showAppliedTweaksMode)) {
             if ($tweakAction.Action -eq 'Apply') {
@@ -699,7 +713,7 @@ function Show-MainWindow {
             $script:UndoParams[[string]$tweakAction.FeatureId] = $true
         }
 
-        if (-not $hasAppSelection -and $selectedForwardFeatureIds.Count -eq 0 -and $script:UndoParams.Count -eq 0) {
+        if (-not $hasAppSelection -and -not $hasSoftwareSelection -and $selectedForwardFeatureIds.Count -eq 0 -and $script:UndoParams.Count -eq 0) {
             Show-MessageBox -Message (Get-Translation -Key 'NoChangesSelectedMessage') -Title (Get-Translation -Key 'NoChangesSelectedTitle') -Button 'OK' -Icon 'Information'
             return
         }
@@ -761,12 +775,14 @@ function Show-MainWindow {
             $defaultsJson = Import-JsonFile -filePath $script:DefaultSettingsFilePath -expectedVersion "1.0"
 
             $script:SavedAppIds = Get-SavedAppIdsFromSettingsJson -SettingsJson $lastUsedSettingsJson
+            $savedInstallAppIds = Get-SavedInstallAppsFromSettingsJson -SettingsJson $lastUsedSettingsJson
 
             Initialize-TweakPresetSources -Window $window -DefaultSettingsJson $defaultsJson -LastUsedSettingsJson $lastUsedSettingsJson
             Register-TweakPresetControlStateHandlers -Window $window
             Update-TweakPresetStates -Window $window
 
             Initialize-MainWindowApps -Window $window -AppsPanel $appsPanel -OnlyInstalledAppsBox $onlyInstalledAppsBox -LoadingAppsIndicator $loadingAppsIndicator -ImportConfigBtn $importConfigBtn
+            Initialize-MainWindowSoftwareInstall -Window $window -SavedInstallAppIds $savedInstallAppIds
 
             # Update Current User label
             if ($userSelectionCombo -and $userSelectionCombo.Items.Count -gt 0) {

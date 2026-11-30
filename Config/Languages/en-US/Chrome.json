@@ -366,5 +366,23 @@
   "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] Removed start2.bin for the default user profile.",
   "StartMenuRemovedDefaultProfile": "Removed start2.bin for the default user profile.",
   "StartMenuRemoveFailedDefaultProfile": "Failed to remove start2.bin for the default user profile. {0}",
-  "StartMenuNoUserLocationsFound": "No user start menu locations were found."
+  "StartMenuNoUserLocationsFound": "No user start menu locations were found.",
+
+  "SoftwareInstallTabHeader": "Install Software",
+  "SoftwareInstallTitle": "Install Software",
+  "SoftwareInstallSubtitle": "Select applications to install silently via WinGet",
+  "NavProgressSoftwareInstall": "Install Software",
+  "SoftwareSelectAll": "Select All",
+  "SoftwareClearSelection": "Clear Selection",
+  "SoftwareSearchPlaceholder": "Search software...",
+  "SoftwareTableHeaderName": "Name",
+  "SoftwareTableHeaderCategory": "Category",
+  "SoftwareTableHeaderDescription": "Description",
+  "SoftwareTableHeaderPackageId": "Package ID",
+  "SoftwareSelectionStatusSelected_one": "{0} software package selected for installation",
+  "SoftwareSelectionStatusSelected_other": "{0} software packages selected for installation",
+  "DeployChangeInstallSoftware_one": "Install {0} software package",
+  "DeployChangeInstallSoftware_other": "Install {0} software packages",
+  "ApplyingSoftwareInstall": "Installing selected software...",
+  "InstallingSoftwareSubStep": "Installing {0} ({1}/{2})"
 }

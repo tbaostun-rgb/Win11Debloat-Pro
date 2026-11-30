@@ -31,10 +31,11 @@ function Update-NavigationButtons {
     }
 
     # Update progress indicators
-    # Tab indices: 0=Home, 1=App Removal, 2=Tweaks, 3=Deployment Settings
+    # Tab indices: 0=Home, 1=App Removal, 2=Tweaks, 3=Software Install, 4=Deployment Settings
     $progressIndicator1 = $Window.FindName('ProgressIndicator1') # App Removal
     $progressIndicator2 = $Window.FindName('ProgressIndicator2') # Tweaks
-    $progressIndicator3 = $Window.FindName('ProgressIndicator3') # Deployment Settings
+    $progressIndicator3 = $Window.FindName('ProgressIndicator3') # Software Install
+    $progressIndicator4 = $Window.FindName('ProgressIndicator4') # Deployment Settings
     $bottomNavGrid = $Window.FindName('BottomNavGrid')
 
     # Hide bottom navigation on home page
@@ -62,11 +63,21 @@ function Update-NavigationButtons {
         $progressIndicator2.Fill = $Window.Resources['ProgressInactiveColor']
     }
 
-    # Indicator 3 (Deployment Settings) - tab index 3
+    # Indicator 3 (Software Install) - tab index 3
     if ($currentIndex -ge 3) {
         $progressIndicator3.Fill = $Window.Resources['ProgressActiveColor']
     }
     else {
         $progressIndicator3.Fill = $Window.Resources['ProgressInactiveColor']
+    }
+
+    # Indicator 4 (Deployment Settings) - tab index 4
+    if ($progressIndicator4) {
+        if ($currentIndex -ge 4) {
+            $progressIndicator4.Fill = $Window.Resources['ProgressActiveColor']
+        }
+        else {
+            $progressIndicator4.Fill = $Window.Resources['ProgressInactiveColor']
+        }
     }
 }

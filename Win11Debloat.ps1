@@ -15,6 +15,7 @@ param (
     [switch]$RunSavedSettings,
     [string]$Config,
     [string]$Apps,
+    [string]$InstallApps,
     [string]$AppRemovalTarget,
     [switch]$RemoveApps,
     [switch]$RemoveGamingApps,
@@ -188,6 +189,7 @@ $schemasPath = Join-Path $PSScriptRoot 'Schemas'
 $scriptsPath = Join-Path $PSScriptRoot 'Scripts'
 
 $script:AppsListFilePath = Join-Path $configPath 'Apps.json'
+$script:SoftwareListFilePath = Join-Path $configPath 'Software.json'
 $script:DefaultSettingsFilePath = Join-Path $configPath 'DefaultSettings.json'
 $script:FeaturesFilePath = Join-Path $configPath 'Features.json'
 $script:SavedSettingsFilePath = Join-Path $script:UserDataPath 'LastUsedSettings.json'
@@ -220,6 +222,7 @@ $script:ApplyProgressCallback = $null
 $script:ApplySubStepCallback = $null
 $script:RegistryImportFailures = 0
 $script:AppRemovalFailures = 0
+$script:AppInstallFailures = 0
 $script:AppRemovalVerificationUnavailable = $false
 
 # Check if current PowerShell environment is limited by security policies
@@ -373,6 +376,10 @@ if (-not $script:WingetInstalled -and -not $Silent) {
 . "$PSScriptRoot/Scripts/AppRemoval/Get-WingetInstalledApps.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Test-AppInWingetList.ps1"
 
+# App install functions
+. "$PSScriptRoot/Scripts/AppInstall/Ensure-WingetReady.ps1"
+. "$PSScriptRoot/Scripts/AppInstall/Install-SelectedSoftware.ps1"
+
 # CLI functions
 . "$PSScriptRoot/Scripts/CLI/Wait-ForKeyPress.ps1"
 . "$PSScriptRoot/Scripts/CLI/Show-CliLastUsedSettings.ps1"
@@ -428,6 +435,7 @@ if (-not $script:WingetInstalled -and -not $Silent) {
 . "$PSScriptRoot/Scripts/GUI/Show-RestoreBackupDialog.ps1"
 . "$PSScriptRoot/Scripts/GUI/MainWindow-WindowChrome.ps1"
 . "$PSScriptRoot/Scripts/GUI/MainWindow-AppSelection.ps1"
+. "$PSScriptRoot/Scripts/GUI/MainWindow-SoftwareInstall.ps1"
 . "$PSScriptRoot/Scripts/GUI/MainWindow-TweaksBuilder.ps1"
 . "$PSScriptRoot/Scripts/GUI/MainWindow-Navigation.ps1"
 . "$PSScriptRoot/Scripts/GUI/MainWindow-Deployment.ps1"

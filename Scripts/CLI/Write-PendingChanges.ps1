@@ -28,6 +28,14 @@ function Write-PendingChanges {
             'Apps' {
                 continue
             }
+            'InstallApps' {
+                $packages = @($script:Params['InstallApps'] -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+                if ($packages.Count -gt 0) {
+                    Write-Output "- Install $($packages.Count) software package(s):"
+                    Write-Host ($packages -join ', ') -ForegroundColor DarkGray
+                }
+                continue
+            }
             'CreateRestorePoint' {
                 continue
             }

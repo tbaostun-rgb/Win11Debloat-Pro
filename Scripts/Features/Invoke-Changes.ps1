@@ -347,6 +347,7 @@ function Invoke-AllChanges {
     }
 
     $script:AppRemovalFailures = 0
+    $script:AppInstallFailures = 0
     $script:FeatureFailures = 0
     $script:AppRemovalVerificationUnavailable = $false
     $script:WingetDeferredRemovals = @{}
@@ -356,10 +357,16 @@ function Invoke-AllChanges {
     foreach ($key in $script:Params.Keys) {
         if ($script:ControlParams -contains $key) { continue }
         if ($key -eq 'Apps') { continue }
+        if ($key -eq 'InstallApps') { continue }
         if ($key -eq 'CreateRestorePoint') { continue }
         $applyIds += $key
     }
     $undoIds = @($script:UndoParams.Keys)
+
+    $installPackages = @()
+    if ($script:Params.ContainsKey('InstallApps') -and -not [string]::IsNullOrWhiteSpace([string]$script:Params['InstallApps'])) {
+        $installPackages = @($script:Params['InstallApps'] -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique)
+    }
 
     # Features passed as switches are not filtered by the GUI or the config import, so skip the ones this Windows build does not support
     $currentBuild = Get-CurrentWindowsBuild
@@ -396,6 +403,7 @@ function Invoke-AllChanges {
     $totalSteps = $applyIds.Count + $undoIds.Count
     if ($needsBackup -and -not $script:Params.ContainsKey('SkipRegistryBackup')) { $totalSteps++ }
     if ($script:Params.ContainsKey("CreateRestorePoint")) { $totalSteps++ }
+    if ($installPackages.Count -gt 0) { $totalSteps++ }
     $step = 0
 
     # ================================================================
@@ -470,12 +478,32 @@ function Invoke-AllChanges {
         $step += $undoIds.Count
     }
 
+    if ($script:CancelRequested) { return }
+
+    # ================================================================
+    # Phase 5: Install software
+    # ================================================================
+    if ($installPackages.Count -gt 0) {
+        $step++
+        if ($script:ApplyProgressCallback) {
+            & $script:ApplyProgressCallback $step $totalSteps (Get-Translation -Key 'ApplyingSoftwareInstall')
+        }
+        Write-Host "> Installing selected software via WinGet..."
+        Install-SelectedSoftware -Packages $installPackages | Out-Null
+        Write-Host ""
+    }
+
     # ================================================================
     # Final: Report failures
     # ================================================================
     if ($script:AppRemovalFailures -gt 0) {
         Write-Host ""
         Write-Warning "$($script:AppRemovalFailures) app removal(s) failed. See output above for details."
+    }
+
+    if ($script:AppInstallFailures -gt 0) {
+        Write-Host ""
+        Write-Warning "$($script:AppInstallFailures) software installation(s) failed. See output above for details."
     }
 
     if ($script:FeatureFailures -gt 0) {

@@ -1,0 +1,19 @@
+{
+  "Version": "1.0",
+  "Apps": [
+    {
+      "PackageId": "Google.Chrome",
+      "DisplayName": "Google Chrome",
+      "Category": "Browsers",
+      "Description": "Fast, secure web browser by Google",
+      "SelectedByDefault": false
+    },
+    {
+      "PackageId": "Notepad++.Notepad++",
+      "DisplayName": "Notepad++",
+      "Category": "Developer",
+      "Description": "Free source code editor and Notepad replacement",
+      "SelectedByDefault": false
+    }
+  ]
+}

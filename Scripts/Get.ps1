@@ -107,7 +107,13 @@ param (
     [switch]$ShowDriveLettersFirst,
     [switch]$ShowDriveLettersLast,
     [switch]$ShowNetworkDriveLettersFirst,
-    [switch]$HideDriveLetters
+    [switch]$HideDriveLetters,
+    [switch]$EnableLongPaths,
+    [switch]$DisableWPBT,
+    [switch]$DisableConsumerFeatures,
+    [switch]$DisableBackgroundApps,
+    [switch]$EnableNumLock,
+    [switch]$DisableHibernation
 )
 
 # Check if current PowerShell environment is limited by security policies

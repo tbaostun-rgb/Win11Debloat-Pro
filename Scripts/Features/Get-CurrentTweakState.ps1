@@ -78,6 +78,15 @@ function Test-FeatureApplied {
             $vmpEnabled = Test-WindowsOptionalFeatureEnabled -FeatureName 'VirtualMachinePlatform'
             return ($wslEnabled -and $vmpEnabled)
         }
+        'DisableHibernation' {
+            try {
+                $hiberVal = Get-ItemPropertyValue -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power' -Name 'HibernateEnabled' -ErrorAction Stop
+                return ($hiberVal -eq 0)
+            }
+            catch {
+                return $false
+            }
+        }
     }
 
     if (-not $feature.RegistryKey) { return $false }

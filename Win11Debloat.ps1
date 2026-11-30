@@ -105,7 +105,13 @@ param (
     [switch]$ShowDriveLettersFirst,
     [switch]$ShowDriveLettersLast,
     [switch]$ShowNetworkDriveLettersFirst,
-    [switch]$HideDriveLetters
+    [switch]$HideDriveLetters,
+    [switch]$EnableLongPaths,
+    [switch]$DisableWPBT,
+    [switch]$DisableConsumerFeatures,
+    [switch]$DisableBackgroundApps,
+    [switch]$EnableNumLock,
+    [switch]$DisableHibernation
 )
 
 # Win11Debloat depends on Windows PowerShell 5.1 cmdlets (the Appx module's Get-AppxPackage /

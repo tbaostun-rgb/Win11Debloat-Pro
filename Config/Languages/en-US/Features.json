@@ -664,6 +664,52 @@
       "ApplyText": "Setting All Apps view to List",
       "UndoLabel": "Show All Apps in Category view",
       "ApplyUndoText": "Setting All Apps view to Category"
+    },
+    "InstallApps": {
+      "Label": "The selection of software packages to install via WinGet, specified as a comma separated list",
+      "ApplyText": "Installing selected software via WinGet"
+    },
+    "EnableLongPaths": {
+      "Label": "Enable long file paths (over 260 characters)",
+      "ToolTip": "Removes the legacy 260-character MAX_PATH limit in Windows for applications and developer tools.",
+      "ApplyText": "Enabling Win32 long paths",
+      "UndoLabel": "Disable long file paths (restore 260-char limit)",
+      "ApplyUndoText": "Restoring standard Win32 path length limit"
+    },
+    "DisableWPBT": {
+      "Label": "Disable Windows Platform Binary Table (WPBT)",
+      "ToolTip": "Prevents hardware vendors from automatically executing firmware-embedded software installers at boot without user consent.",
+      "ApplyText": "Disabling Windows Platform Binary Table (WPBT)",
+      "UndoLabel": "Enable Windows Platform Binary Table (WPBT)",
+      "ApplyUndoText": "Re-enabling Windows Platform Binary Table (WPBT)"
+    },
+    "DisableConsumerFeatures": {
+      "Label": "Disable Windows consumer features policy",
+      "ToolTip": "Applies the system-wide policy to stop automatic promoted app installations and Microsoft Store consumer content.",
+      "ApplyText": "Disabling Windows consumer features policy",
+      "UndoLabel": "Enable Windows consumer features policy",
+      "ApplyUndoText": "Re-enabling Windows consumer features policy"
+    },
+    "DisableBackgroundApps": {
+      "Label": "Disable Store apps running in the background",
+      "ToolTip": "Prevents Microsoft Store (UWP) apps from running background tasks when not actively open.",
+      "ApplyText": "Disabling Store apps background execution",
+      "UndoLabel": "Allow Store apps to run in the background",
+      "ApplyUndoText": "Allowing Store apps background execution"
+    },
+    "EnableNumLock": {
+      "Label": "Enable Num Lock on startup",
+      "ToolTip": "Turns Num Lock on automatically at the sign-in screen and after signing in.",
+      "ApplyText": "Enabling Num Lock on startup",
+      "UndoLabel": "Disable Num Lock on startup",
+      "ApplyUndoText": "Disabling Num Lock on startup"
+    },
+    "DisableHibernation": {
+      "Label": "Disable hibernation and remove hiberfil.sys",
+      "ToolTip": "Turns off Windows hibernation and deletes the hiberfil.sys file to free disk space. Not recommended on laptops that rely on hibernation.",
+      "ApplyText": "Disabling Windows hibernation",
+      "UndoLabel": "Enable hibernation",
+      "ApplyUndoText": "Enabling Windows hibernation"
     }
   },
   "UiGroups": {

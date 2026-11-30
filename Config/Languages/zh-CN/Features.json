@@ -664,6 +664,52 @@
       "ApplyText": "正在将“所有应用”设为列表视图",
       "UndoLabel": "以类别视图显示所有应用",
       "ApplyUndoText": "正在将“所有应用”设为类别视图"
+    },
+    "InstallApps": {
+      "Label": "通过 WinGet 安装所选软件包（以逗号分隔的软件包 ID 列表）",
+      "ApplyText": "正在通过 WinGet 安装所选软件"
+    },
+    "EnableLongPaths": {
+      "Label": "启用长文件路径支持（突破 260 字符限制）",
+      "ToolTip": "解除 Windows 传统的 260 字符路径长度上限，减少深层目录、开发工具或解压时的路径报错。",
+      "ApplyText": "正在启用 Win32 长文件路径支持",
+      "UndoLabel": "禁用长文件路径支持（恢复 260 字符限制）",
+      "ApplyUndoText": "正在恢复默认路径长度限制"
+    },
+    "DisableWPBT": {
+      "Label": "禁用 Windows 平台二进制表（WPBT）",
+      "ToolTip": "阻止主板或笔记本厂商在开机阶段通过固件自动向系统静默注入并安装推广软件。",
+      "ApplyText": "正在禁用 Windows 平台二进制表（WPBT）",
+      "UndoLabel": "启用 Windows 平台二进制表（WPBT）",
+      "ApplyUndoText": "正在重新启用 Windows 平台二进制表（WPBT）"
+    },
+    "DisableConsumerFeatures": {
+      "Label": "通过系统策略禁用 Windows 消费者推广特性",
+      "ToolTip": "启用系统级组策略，阻止后台自动安装推广应用和 Microsoft Store 消费类推荐内容。",
+      "ApplyText": "正在禁用 Windows 消费者推广特性策略",
+      "UndoLabel": "恢复 Windows 消费者推广特性策略",
+      "ApplyUndoText": "正在恢复 Windows 消费者推广特性策略"
+    },
+    "DisableBackgroundApps": {
+      "Label": "禁止 Microsoft Store 应用在后台运行",
+      "ToolTip": "阻止未打开的 Microsoft Store（UWP）应用在后台驻留运行，降低内存与电量占用。",
+      "ApplyText": "正在禁止 Store 应用在后台运行",
+      "UndoLabel": "允许 Microsoft Store 应用在后台运行",
+      "ApplyUndoText": "正在允许 Store 应用在后台运行"
+    },
+    "EnableNumLock": {
+      "Label": "开机自动开启 Num Lock（小键盘锁）",
+      "ToolTip": "在登录界面及进入桌面后自动保持小键盘数字锁定开启。",
+      "ApplyText": "正在设置开机自动开启 Num Lock",
+      "UndoLabel": "取消开机自动开启 Num Lock",
+      "ApplyUndoText": "正在取消开机自动开启 Num Lock"
+    },
+    "DisableHibernation": {
+      "Label": "禁用系统休眠并清理休眠文件（hiberfil.sys）",
+      "ToolTip": "关闭 Windows 休眠功能并删除 hiberfil.sys，通常可释放 8GB~32GB C 盘空间（需要合盖休眠的笔记本请勿勾选）。",
+      "ApplyText": "正在禁用 Windows 休眠功能",
+      "UndoLabel": "重新启用系统休眠",
+      "ApplyUndoText": "正在启用 Windows 休眠功能"
     }
   },
   "UiGroups": {

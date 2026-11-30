@@ -1184,6 +1184,64 @@
       "RegistryUndoKey": "Start_AllApps_Category.reg",
       "MinVersion": 26200,
       "MaxVersion": null
+    },
+    {
+      "FeatureId": "InstallApps",
+      "Category": null,
+      "RegistryKey": null,
+      "RegistryUndoKey": null,
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "EnableLongPaths",
+      "Category": "System",
+      "RegistryKey": "Enable_Long_Paths.reg",
+      "RegistryUndoKey": "Disable_Long_Paths.reg",
+      "RequiresReboot": true,
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableWPBT",
+      "Category": "System",
+      "RegistryKey": "Disable_WPBT.reg",
+      "RegistryUndoKey": "Enable_WPBT.reg",
+      "RequiresReboot": true,
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableConsumerFeatures",
+      "Category": "Privacy & Suggested Content",
+      "RegistryKey": "Disable_Consumer_Features.reg",
+      "RegistryUndoKey": "Enable_Consumer_Features.reg",
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableBackgroundApps",
+      "Category": "System",
+      "RegistryKey": "Disable_Background_Apps.reg",
+      "RegistryUndoKey": "Enable_Background_Apps.reg",
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "EnableNumLock",
+      "Category": "System",
+      "RegistryKey": "Enable_NumLock.reg",
+      "RegistryUndoKey": "Disable_NumLock.reg",
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableHibernation",
+      "Category": "System",
+      "RegistryKey": null,
+      "RegistryUndoKey": null,
+      "MinVersion": null,
+      "MaxVersion": null
     }
   ]
 }

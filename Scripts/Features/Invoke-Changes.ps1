@@ -129,6 +129,19 @@ function Invoke-FeatureApply {
             Write-Warning "Unable to disable Microsoft Store search suggestions because the Store database for user $(Get-UserName) could not be resolved."
             return $false
         }
+        'DisableHibernation' {
+            Write-Host "> $applyText..."
+            if ($script:Params.ContainsKey("WhatIf")) {
+                Write-Host "[WhatIf] Run: powercfg.exe /hibernate off" -ForegroundColor Cyan
+                return $true
+            }
+            $output = @(& powercfg.exe /hibernate off 2>&1)
+            if ($LASTEXITCODE -ne 0) {
+                Write-Warning "Failed to disable hibernation: $($output -join ' ')"
+                return $false
+            }
+            return $true
+        }
     }
     }
     catch {
@@ -205,6 +218,19 @@ function Invoke-FeatureUndo {
                 Write-Host "> $undoText..."
                 if (-not (Disable-WindowsFeature 'Microsoft-Windows-Subsystem-Linux')) { return $false }
                 return (Disable-WindowsFeature 'VirtualMachinePlatform')
+            }
+            'DisableHibernation' {
+                Write-Host "> $undoText..."
+                if ($script:Params.ContainsKey("WhatIf")) {
+                    Write-Host "[WhatIf] Run: powercfg.exe /hibernate on" -ForegroundColor Cyan
+                    return $true
+                }
+                $output = @(& powercfg.exe /hibernate on 2>&1)
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Warning "Failed to enable hibernation: $($output -join ' ')"
+                    return $false
+                }
+                return $true
             }
         }
     }

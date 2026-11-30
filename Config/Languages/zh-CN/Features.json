@@ -717,6 +717,13 @@
       "ApplyText": "正在禁用 Edge 后台驻留与冗余组件",
       "UndoLabel": "恢复 Edge 后台驻留与冗余组件",
       "ApplyUndoText": "正在恢复 Edge 后台驻留与冗余组件"
+    },
+    "OptimizeVisualEffects": {
+      "Label": "视觉效果调整为最佳性能（保留字体平滑、缩略图与桌面图标阴影）",
+      "ToolTip": "关闭窗口/菜单/任务栏动画、阴影、速览与拖动内容显示，仅保留“平滑屏幕字体边缘”“显示缩略图”和“在桌面上为图标标签使用阴影”3 项实用效果。",
+      "ApplyText": "正在优化视觉效果以提升性能",
+      "UndoLabel": "恢复默认视觉效果设置",
+      "ApplyUndoText": "正在恢复默认视觉效果设置"
     }
   },
   "UiGroups": {

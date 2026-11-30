@@ -717,6 +717,13 @@
       "ApplyText": "Disabling Edge bloat and background boost",
       "UndoLabel": "Re-enable Edge bloat & background boost",
       "ApplyUndoText": "Re-enabling Edge bloat and background boost"
+    },
+    "OptimizeVisualEffects": {
+      "Label": "Optimize visual effects for performance (keep fonts, thumbnails & icon shadows)",
+      "ToolTip": "Disables window/menu animations, shadows, Peek, and taskbar animations while keeping screen font smoothing, thumbnails, and desktop icon label shadows enabled.",
+      "ApplyText": "Optimizing visual effects for performance",
+      "UndoLabel": "Restore default visual effects",
+      "ApplyUndoText": "Restoring default visual effects"
     }
   },
   "UiGroups": {

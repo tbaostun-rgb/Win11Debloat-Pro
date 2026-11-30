@@ -114,7 +114,8 @@ param (
     [switch]$DisableBackgroundApps,
     [switch]$EnableNumLock,
     [switch]$DisableHibernation,
-    [switch]$DisableEdgeBloat
+    [switch]$DisableEdgeBloat,
+    [switch]$OptimizeVisualEffects
 )
 
 # Check if current PowerShell environment is limited by security policies

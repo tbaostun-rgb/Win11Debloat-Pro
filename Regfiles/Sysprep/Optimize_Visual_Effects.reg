@@ -1,0 +1,23 @@
+Windows Registry Editor Version 5.00
+
+; Custom Visual Effects for Performance: disable animations, shadows, and fades while keeping font smoothing, thumbnails, and desktop icon shadows.
+[hkey_users\default\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects]
+"VisualFXSetting"=dword:00000003
+
+[hkey_users\default\Control Panel\Desktop]
+"UserPreferencesMask"=hex:90,12,03,80,10,00,00,00
+"DragFullWindows"="0"
+"FontSmoothing"="2"
+
+[hkey_users\default\Control Panel\Desktop\WindowMetrics]
+"MinAnimate"="0"
+
+[hkey_users\default\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+"IconsOnly"=dword:00000000
+"ListviewAlphaSelect"=dword:00000000
+"ListviewShadow"=dword:00000001
+"TaskbarAnimations"=dword:00000000
+
+[hkey_users\default\Software\Microsoft\Windows\DWM]
+"EnableAeroPeek"=dword:00000000
+"AlwaysHibernateThumbnails"=dword:00000000

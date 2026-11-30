@@ -1250,6 +1250,16 @@
       "RegistryUndoKey": "Enable_Edge_Bloat.reg",
       "MinVersion": null,
       "MaxVersion": null
+    },
+    {
+      "FeatureId": "OptimizeVisualEffects",
+      "Category": "Appearance",
+      "RegistryKey": "Optimize_Visual_Effects.reg",
+      "RegistryUndoKey": "Reset_Visual_Effects.reg",
+      "Priority": 4,
+      "RequiresReboot": true,
+      "MinVersion": null,
+      "MaxVersion": null
     }
   ]
 }

@@ -9,6 +9,20 @@
       "SelectedByDefault": false
     },
     {
+      "PackageId": "7zip.7zip",
+      "DisplayName": "7-Zip",
+      "Category": "Compression",
+      "Description": "Free and open-source file archiver with high compression ratio",
+      "SelectedByDefault": false
+    },
+    {
+      "PackageId": "PDFgear.PDFgear",
+      "DisplayName": "PDFgear",
+      "Category": "Documents",
+      "Description": "Free PDF reader, editor, and converter",
+      "SelectedByDefault": false
+    },
+    {
       "PackageId": "Notepad++.Notepad++",
       "DisplayName": "Notepad++",
       "Category": "Developer",

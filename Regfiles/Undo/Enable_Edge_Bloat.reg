@@ -1,0 +1,17 @@
+Windows Registry Editor Version 5.00
+
+; Re-enable Microsoft Edge startup boost, desktop widget, asset pre-delivery, telemetry reporting, collections, crypto wallet, and extra features.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"StartupBoostEnabled"=-
+"WebWidgetAllowed"=-
+"EdgeAssetDeliveryServiceEnabled"=-
+"MetricsReportingEnabled"=-
+"SendSiteInfoToImproveServices"=-
+"ConfigureDoNotTrack"=-
+"RelatedMatchesCloudServiceEnabled"=-
+"EdgeEnhanceImagesEnabled"=-
+"EdgeCollectionsEnabled"=-
+"EdgeFollowEnabled"=-
+"MicrosoftEdgeInsiderPromotionEnabled"=-
+"PromotionalTabsEnabled"=-
+"CryptoWalletEnabled"=-

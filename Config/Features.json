@@ -1242,6 +1242,14 @@
       "RegistryUndoKey": null,
       "MinVersion": null,
       "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableEdgeBloat",
+      "Category": "Privacy & Suggested Content",
+      "RegistryKey": "Disable_Edge_Bloat.reg",
+      "RegistryUndoKey": "Enable_Edge_Bloat.reg",
+      "MinVersion": null,
+      "MaxVersion": null
     }
   ]
 }

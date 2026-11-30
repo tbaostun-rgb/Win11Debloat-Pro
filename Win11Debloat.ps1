@@ -111,7 +111,8 @@ param (
     [switch]$DisableConsumerFeatures,
     [switch]$DisableBackgroundApps,
     [switch]$EnableNumLock,
-    [switch]$DisableHibernation
+    [switch]$DisableHibernation,
+    [switch]$DisableEdgeBloat
 )
 
 # Win11Debloat depends on Windows PowerShell 5.1 cmdlets (the Appx module's Get-AppxPackage /

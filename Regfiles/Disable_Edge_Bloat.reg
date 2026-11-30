@@ -1,0 +1,17 @@
+Windows Registry Editor Version 5.00
+
+; Disable Microsoft Edge startup boost, desktop widget, asset pre-delivery, telemetry reporting, collections, crypto wallet, and extra bloat.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"StartupBoostEnabled"=dword:00000000
+"WebWidgetAllowed"=dword:00000000
+"EdgeAssetDeliveryServiceEnabled"=dword:00000000
+"MetricsReportingEnabled"=dword:00000000
+"SendSiteInfoToImproveServices"=dword:00000000
+"ConfigureDoNotTrack"=dword:00000001
+"RelatedMatchesCloudServiceEnabled"=dword:00000000
+"EdgeEnhanceImagesEnabled"=dword:00000000
+"EdgeCollectionsEnabled"=dword:00000000
+"EdgeFollowEnabled"=dword:00000000
+"MicrosoftEdgeInsiderPromotionEnabled"=dword:00000000
+"PromotionalTabsEnabled"=dword:00000000
+"CryptoWalletEnabled"=dword:00000000

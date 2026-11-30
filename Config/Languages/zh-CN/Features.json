@@ -710,6 +710,13 @@
       "ApplyText": "正在禁用 Windows 休眠功能",
       "UndoLabel": "重新启用系统休眠",
       "ApplyUndoText": "正在启用 Windows 休眠功能"
+    },
+    "DisableEdgeBloat": {
+      "Label": "禁用 Edge 后台驻留、冗余组件与额外遥测",
+      "ToolTip": "禁用 Edge 启动增强（关闭后不再后台驻留）、桌面搜索小组件、资源预下载、集锦、关注、加密钱包、Insider/促销标签页及额外指标上报。",
+      "ApplyText": "正在禁用 Edge 后台驻留与冗余组件",
+      "UndoLabel": "恢复 Edge 后台驻留与冗余组件",
+      "ApplyUndoText": "正在恢复 Edge 后台驻留与冗余组件"
     }
   },
   "UiGroups": {

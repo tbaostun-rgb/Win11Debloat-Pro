@@ -113,7 +113,8 @@ param (
     [switch]$DisableConsumerFeatures,
     [switch]$DisableBackgroundApps,
     [switch]$EnableNumLock,
-    [switch]$DisableHibernation
+    [switch]$DisableHibernation,
+    [switch]$DisableEdgeBloat
 )
 
 # Check if current PowerShell environment is limited by security policies

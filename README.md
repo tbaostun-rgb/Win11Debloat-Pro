@@ -1,12 +1,10 @@
-# Win11Debloat
+# Win11Debloat-Pro
 
-[![GitHub Release](https://img.shields.io/github/v/release/Raphire/Win11Debloat?style=for-the-badge&label=Latest%20release)](https://github.com/Raphire/Win11Debloat/releases/latest)
-[![Join the Discussion](https://img.shields.io/badge/Join-the%20Discussion-2D9F2D?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Raphire/Win11Debloat/discussions)
-[![Static Badge](https://img.shields.io/badge/Documentation-_?style=for-the-badge&logo=bookstack&color=grey)](https://github.com/Raphire/Win11Debloat/wiki/)
+> Enhanced fork based on [Raphire/Win11Debloat](https://github.com/Raphire/Win11Debloat), adding integrated silent software installation via WinGet (referencing [flick9000/winscript](https://github.com/flick9000/winscript)).
 
- Win11Debloat is a lightweight, easy to use PowerShell script that allows you to quickly declutter and customize your Windows experience, no installation required! You can use it to remove pre-installed apps, disable telemetry, remove intrusive interface elements and much more. No need to painstakingly go through all the settings yourself or remove apps one by one. Win11Debloat makes the process quick and easy!
+ Win11Debloat-Pro is a lightweight, easy to use PowerShell script that allows you to quickly declutter, customize, and install essential software on Windows, no installation required! You can use it to remove pre-installed apps, disable telemetry, remove intrusive interface elements, silently install applications via WinGet, and much more.
 
-The script also includes many features that system administrators and power users will enjoy. Such as a powerful command-line interface, support for Windows Audit mode and the ability to make changes to other Windows users. You can also easily export & import your preferred settings, allowing you to quickly apply the same settings on all your systems. Please refer to our [wiki](https://github.com/Raphire/Win11Debloat/wiki) for more details.
+The script also includes many features that system administrators and power users will enjoy. Such as a powerful command-line interface, support for Windows Audit mode and the ability to make changes to other Windows users. You can also easily export & import your preferred settings, allowing you to quickly apply the same settings on all your systems. Please refer to the upstream [wiki](https://github.com/Raphire/Win11Debloat/wiki) for base feature details.
 
 ![Win11Debloat Menu](/Assets/Images/menu.png)
 
@@ -27,7 +25,7 @@ Download & run the script automatically via PowerShell.
 2. Copy and paste the command below into PowerShell:
 
 ```PowerShell
-& ([scriptblock]::Create((irm "https://debloat.raphi.re/")))
+& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/tbaostun-rgb/Win11Debloat-Pro/master/Scripts/Get.ps1")))
 ```
 
 3. Wait for the script to automatically download and launch Win11Debloat.
@@ -40,7 +38,7 @@ This method supports command-line parameters to customize the behaviour of the s
 <details>
   <summary>Manually download & run the script.</summary><br/>
 
-  1. [Download the latest version of the script](https://github.com/Raphire/Win11Debloat/releases/latest), and extract the .ZIP file to your desired location.
+  1. [Download the latest source archive](https://github.com/tbaostun-rgb/Win11Debloat-Pro/archive/refs/heads/master.zip), and extract the .ZIP file to your desired location.
   2. Navigate to the Win11Debloat folder
   3. Double click the `Run.bat` file to start the script. NOTE: If the console window immediately closes and nothing happens, try the advanced method below.
   4. Accept the Windows UAC prompt to run the script as administrator, this is required for the script to function.
@@ -52,7 +50,7 @@ This method supports command-line parameters to customize the behaviour of the s
 <details>
   <summary>Manually download the script & run the script via PowerShell. Recommended for advanced users.</summary><br/>
 
-  1. [Download the latest version of the script](https://github.com/Raphire/Win11Debloat/releases/latest), and extract the .ZIP file to your desired location.
+  1. [Download the latest source archive](https://github.com/tbaostun-rgb/Win11Debloat-Pro/archive/refs/heads/master.zip), and extract the .ZIP file to your desired location.
   2. Open PowerShell or Terminal as an administrator.
   3. Temporarily enable PowerShell execution by entering the following command:
 
@@ -82,6 +80,10 @@ Below is an overview of the key features and functionality offered by Win11Deblo
 #### App Removal
 
 - Remove a wide variety of preinstalled apps. Click [here](https://github.com/Raphire/Win11Debloat/wiki/App-Removal) for more info.
+
+#### Software Installation (WinGet)
+
+- Silently install curated applications via WinGet from the **Install Software** tab in Custom Mode or via `-InstallApps` (e.g. `-InstallApps "Google.Chrome,7zip.7zip,PDFgear.PDFgear,Notepad++.Notepad++"`), configured in `Config/Software.json` with automatic WinGet ≥ 1.7.0 bootstrap/upgrade.
 
 #### Privacy & Suggested Content
 

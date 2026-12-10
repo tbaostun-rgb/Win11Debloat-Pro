@@ -135,7 +135,8 @@ function Set-SoftwareRowInstalledStatus {
 function Update-SoftwareInstalledStatusesAsync {
     param(
         [System.Windows.Window]$Window,
-        [switch]$ForceRefresh
+        [switch]$ForceRefresh,
+        [switch]$UncheckInstalled
     )
 
     if (-not $Window -or $script:IsCheckingSoftware) { return }
@@ -163,6 +164,7 @@ function Update-SoftwareInstalledStatusesAsync {
     $script:IsCheckingSoftware = $true
 
     $script:SoftwareStatusRefreshRequested = [bool]$ForceRefresh
+    $script:SoftwareUncheckInstalledRequested = [bool]$UncheckInstalled
     $Window.Dispatcher.BeginInvoke([System.Windows.Threading.DispatcherPriority]::ContextIdle, [action]{
         $w = $script:MainWindow
         try {
@@ -179,12 +181,16 @@ function Update-SoftwareInstalledStatusesAsync {
                     }
                     elseif (Test-AppInWingetList -appId ([string]$child.Tag) -InstalledList $script:WingetInstalledAppsCache) {
                         Set-SoftwareRowInstalledStatus -Window $w -CheckBox $child -State 'Installed'
+                        if ($script:SoftwareUncheckInstalledRequested -and $child.IsChecked) {
+                            $child.IsChecked = $false
+                        }
                     }
                     else {
                         Set-SoftwareRowInstalledStatus -Window $w -CheckBox $child -State 'NotInstalled'
                     }
                 }
             }
+            Update-SoftwareSelectionStatus -Window $w
         }
         catch {
             Write-Warning "Failed to detect installed software via WinGet: $($_.Exception.Message)"
@@ -200,6 +206,7 @@ function Update-SoftwareInstalledStatusesAsync {
         finally {
             $script:IsCheckingSoftware = $false
             $script:SoftwareStatusRefreshRequested = $false
+            $script:SoftwareUncheckInstalledRequested = $false
             $btn = $w.FindName('RefreshSoftwareStatusBtn')
             if ($btn) { $btn.IsEnabled = $true }
         }
@@ -238,8 +245,8 @@ function Initialize-MainWindowSoftwareInstall {
         $row = New-Object System.Windows.Controls.Grid
         $row.Style = $Window.Resources['AppTableRowStyle']
         $c0 = New-Object System.Windows.Controls.ColumnDefinition; $c0.Width = [System.Windows.GridLength]::new(170)
-        $c1 = New-Object System.Windows.Controls.ColumnDefinition; $c1.Width = [System.Windows.GridLength]::new(95)
-        $c2 = New-Object System.Windows.Controls.ColumnDefinition; $c2.Width = [System.Windows.GridLength]::new(95)
+        $c1 = New-Object System.Windows.Controls.ColumnDefinition; $c1.Width = [System.Windows.GridLength]::new(115)
+        $c2 = New-Object System.Windows.Controls.ColumnDefinition; $c2.Width = [System.Windows.GridLength]::new(90)
         $c3 = New-Object System.Windows.Controls.ColumnDefinition; $c3.Width = $Window.Resources['AppTableDescColWidth']
         $c4 = New-Object System.Windows.Controls.ColumnDefinition; $c4.Width = [System.Windows.GridLength]::new(220)
         $row.ColumnDefinitions.Add($c0)
@@ -342,5 +349,5 @@ function Initialize-MainWindowSoftwareInstall {
     }
 
     Update-SoftwareSelectionStatus -Window $Window
-    Update-SoftwareInstalledStatusesAsync -Window $Window
+    Update-SoftwareInstalledStatusesAsync -Window $Window -UncheckInstalled
 }

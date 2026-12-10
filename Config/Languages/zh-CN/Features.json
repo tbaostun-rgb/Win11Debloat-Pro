@@ -708,13 +708,6 @@
       "UndoLabel": "取消开机自动开启 Num Lock",
       "ApplyUndoText": "正在取消开机自动开启 Num Lock"
     },
-    "DisableHibernation": {
-      "Label": "禁用系统休眠并清理休眠文件（hiberfil.sys）",
-      "ToolTip": "关闭 Windows 休眠功能并删除 hiberfil.sys，通常可释放 8GB~32GB C 盘空间（需要合盖休眠的笔记本请勿勾选）。",
-      "ApplyText": "正在禁用 Windows 休眠功能",
-      "UndoLabel": "重新启用系统休眠",
-      "ApplyUndoText": "正在启用 Windows 休眠功能"
-    },
     "DisableEdgeBloat": {
       "Label": "禁用 Edge 后台驻留、冗余组件与额外遥测",
       "ToolTip": "禁用 Edge 启动增强（关闭后不再后台驻留）、桌面搜索小组件、资源预下载、集锦、关注、加密钱包、Insider/促销标签页及额外指标上报。",

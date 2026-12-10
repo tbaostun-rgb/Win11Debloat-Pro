@@ -112,7 +112,6 @@ param (
     [switch]$DisableConsumerFeatures,
     [switch]$DisableBackgroundApps,
     [switch]$EnableNumLock,
-    [switch]$DisableHibernation,
     [switch]$DisableEdgeBloat,
     [switch]$OptimizeVisualEffects,
     [switch]$CreateAdminPowerShellShortcut

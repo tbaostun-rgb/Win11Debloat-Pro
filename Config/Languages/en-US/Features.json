@@ -708,13 +708,6 @@
       "UndoLabel": "Disable Num Lock on startup",
       "ApplyUndoText": "Disabling Num Lock on startup"
     },
-    "DisableHibernation": {
-      "Label": "Disable hibernation and remove hiberfil.sys",
-      "ToolTip": "Turns off Windows hibernation and deletes the hiberfil.sys file to free disk space. Not recommended on laptops that rely on hibernation.",
-      "ApplyText": "Disabling Windows hibernation",
-      "UndoLabel": "Enable hibernation",
-      "ApplyUndoText": "Enabling Windows hibernation"
-    },
     "DisableEdgeBloat": {
       "Label": "Disable Edge bloat, background boost & extra telemetry",
       "ToolTip": "Disables Edge Startup Boost, desktop Web Widget, asset pre-delivery, Collections, Follow, Crypto Wallet, Insider/promotional tabs, and extra usage reporting.",

@@ -1251,15 +1251,6 @@
       "MaxVersion": null
     },
     {
-      "FeatureId": "DisableHibernation",
-      "Origin": "Pro",
-      "Category": "System",
-      "RegistryKey": null,
-      "RegistryUndoKey": null,
-      "MinVersion": null,
-      "MaxVersion": null
-    },
-    {
       "FeatureId": "DisableEdgeBloat",
       "Origin": "Pro",
       "Category": "Privacy & Suggested Content",

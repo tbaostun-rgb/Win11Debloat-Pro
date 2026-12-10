@@ -1,5 +1,5 @@
 # MainWindow-SoftwareInstall.ps1
-# Software installation panel functions: loading catalog, search filtering, selection helpers, and status updates.
+# Software installation panel functions: loading catalog, async WinGet status detection, search filtering, selection helpers, and status updates.
 
 function Get-SavedInstallAppsFromSettingsJson {
     param($SettingsJson)
@@ -92,6 +92,120 @@ function Update-SoftwareSearchFilter {
     }
 }
 
+function Set-SoftwareRowInstalledStatus {
+    param(
+        [System.Windows.Window]$Window,
+        [System.Windows.Controls.CheckBox]$CheckBox,
+        [ValidateSet('Checking', 'Installed', 'NotInstalled', 'Unavailable')][string]$State
+    )
+
+    if (-not $CheckBox -or -not $CheckBox.StatusTextBlock) { return }
+
+    $tb = $CheckBox.StatusTextBlock
+    switch ($State) {
+        'Checking' {
+            $CheckBox.IsInstalled = $false
+            $tb.Text = Get-Translation -Key 'SoftwareStatusChecking'
+            $tb.SetResourceReference([System.Windows.Controls.TextBlock]::ForegroundProperty, 'AppFgColor')
+            $tb.Opacity = 0.6
+        }
+        'Installed' {
+            $CheckBox.IsInstalled = $true
+            $tb.Text = Get-Translation -Key 'SoftwareStatusInstalled'
+            if ($Window -and $Window.Resources['ValidationSuccessColor']) {
+                $tb.Foreground = $Window.Resources['ValidationSuccessColor']
+            }
+            $tb.Opacity = 1.0
+        }
+        'NotInstalled' {
+            $CheckBox.IsInstalled = $false
+            $tb.Text = Get-Translation -Key 'SoftwareStatusNotInstalled'
+            $tb.SetResourceReference([System.Windows.Controls.TextBlock]::ForegroundProperty, 'AppFgColor')
+            $tb.Opacity = 0.7
+        }
+        'Unavailable' {
+            $CheckBox.IsInstalled = $false
+            $tb.Text = Get-Translation -Key 'SoftwareStatusUnavailable'
+            $tb.SetResourceReference([System.Windows.Controls.TextBlock]::ForegroundProperty, 'AppFgColor')
+            $tb.Opacity = 0.55
+        }
+    }
+}
+
+function Update-SoftwareInstalledStatusesAsync {
+    param(
+        [System.Windows.Window]$Window,
+        [switch]$ForceRefresh
+    )
+
+    if (-not $Window -or $script:IsCheckingSoftware) { return }
+
+    $softwarePanel = $Window.FindName('SoftwareSelectionPanel')
+    if (-not $softwarePanel -or $softwarePanel.Children.Count -eq 0) { return }
+
+    if (-not $script:WingetInstalled) {
+        foreach ($child in $softwarePanel.Children) {
+            if ($child -is [System.Windows.Controls.CheckBox]) {
+                Set-SoftwareRowInstalledStatus -Window $Window -CheckBox $child -State 'Unavailable'
+            }
+        }
+        return
+    }
+
+    foreach ($child in $softwarePanel.Children) {
+        if ($child -is [System.Windows.Controls.CheckBox]) {
+            Set-SoftwareRowInstalledStatus -Window $Window -CheckBox $child -State 'Checking'
+        }
+    }
+
+    $refreshBtn = $Window.FindName('RefreshSoftwareStatusBtn')
+    if ($refreshBtn) { $refreshBtn.IsEnabled = $false }
+    $script:IsCheckingSoftware = $true
+
+    $script:SoftwareStatusRefreshRequested = [bool]$ForceRefresh
+    $Window.Dispatcher.BeginInvoke([System.Windows.Threading.DispatcherPriority]::ContextIdle, [action]{
+        $w = $script:MainWindow
+        try {
+            if ($script:SoftwareStatusRefreshRequested -or $null -eq $script:WingetInstalledAppsCache) {
+                $script:WingetInstalledAppsCache = Get-WingetInstalledApps -TimeOut 20 -NonBlocking
+            }
+
+            $panel = $w.FindName('SoftwareSelectionPanel')
+            if ($panel) {
+                foreach ($child in $panel.Children) {
+                    if ($child -isnot [System.Windows.Controls.CheckBox]) { continue }
+                    if ($null -eq $script:WingetInstalledAppsCache) {
+                        Set-SoftwareRowInstalledStatus -Window $w -CheckBox $child -State 'Unavailable'
+                    }
+                    elseif (Test-AppInWingetList -appId ([string]$child.Tag) -InstalledList $script:WingetInstalledAppsCache) {
+                        Set-SoftwareRowInstalledStatus -Window $w -CheckBox $child -State 'Installed'
+                    }
+                    else {
+                        Set-SoftwareRowInstalledStatus -Window $w -CheckBox $child -State 'NotInstalled'
+                    }
+                }
+            }
+        }
+        catch {
+            Write-Warning "Failed to detect installed software via WinGet: $($_.Exception.Message)"
+            $panel = $w.FindName('SoftwareSelectionPanel')
+            if ($panel) {
+                foreach ($child in $panel.Children) {
+                    if ($child -is [System.Windows.Controls.CheckBox]) {
+                        Set-SoftwareRowInstalledStatus -Window $w -CheckBox $child -State 'Unavailable'
+                    }
+                }
+            }
+        }
+        finally {
+            $script:IsCheckingSoftware = $false
+            $script:SoftwareStatusRefreshRequested = $false
+            $btn = $w.FindName('RefreshSoftwareStatusBtn')
+            if ($btn) { $btn.IsEnabled = $true }
+        }
+    }) | Out-Null
+}
+
 function Initialize-MainWindowSoftwareInstall {
     param(
         [System.Windows.Window]$Window,
@@ -101,6 +215,7 @@ function Initialize-MainWindowSoftwareInstall {
     $softwarePanel = $Window.FindName('SoftwareSelectionPanel')
     $selectAllBtn = $Window.FindName('SelectAllSoftwareBtn')
     $clearBtn = $Window.FindName('ClearSoftwareSelectionBtn')
+    $refreshBtn = $Window.FindName('RefreshSoftwareStatusBtn')
     $searchBox = $Window.FindName('SoftwareSearchBox')
 
     if (-not $softwarePanel) { return }
@@ -122,14 +237,16 @@ function Initialize-MainWindowSoftwareInstall {
 
         $row = New-Object System.Windows.Controls.Grid
         $row.Style = $Window.Resources['AppTableRowStyle']
-        $c0 = New-Object System.Windows.Controls.ColumnDefinition; $c0.Width = [System.Windows.GridLength]::new(180)
-        $c1 = New-Object System.Windows.Controls.ColumnDefinition; $c1.Width = [System.Windows.GridLength]::new(110)
-        $c2 = New-Object System.Windows.Controls.ColumnDefinition; $c2.Width = $Window.Resources['AppTableDescColWidth']
-        $c3 = New-Object System.Windows.Controls.ColumnDefinition; $c3.Width = $Window.Resources['AppTableIdColWidth']
+        $c0 = New-Object System.Windows.Controls.ColumnDefinition; $c0.Width = [System.Windows.GridLength]::new(170)
+        $c1 = New-Object System.Windows.Controls.ColumnDefinition; $c1.Width = [System.Windows.GridLength]::new(95)
+        $c2 = New-Object System.Windows.Controls.ColumnDefinition; $c2.Width = [System.Windows.GridLength]::new(95)
+        $c3 = New-Object System.Windows.Controls.ColumnDefinition; $c3.Width = $Window.Resources['AppTableDescColWidth']
+        $c4 = New-Object System.Windows.Controls.ColumnDefinition; $c4.Width = [System.Windows.GridLength]::new(220)
         $row.ColumnDefinitions.Add($c0)
         $row.ColumnDefinitions.Add($c1)
         $row.ColumnDefinitions.Add($c2)
         $row.ColumnDefinitions.Add($c3)
+        $row.ColumnDefinitions.Add($c4)
 
         $tbName = New-Object System.Windows.Controls.TextBlock
         $tbName.Text = $displayName
@@ -143,20 +260,28 @@ function Initialize-MainWindowSoftwareInstall {
         $tbCategory.Margin = [System.Windows.Thickness]::new(8, 0, 8, 0)
         [System.Windows.Controls.Grid]::SetColumn($tbCategory, 1)
 
+        $tbStatus = New-Object System.Windows.Controls.TextBlock
+        $tbStatus.VerticalAlignment = 'Center'
+        $tbStatus.FontSize = 12
+        $tbStatus.FontWeight = [System.Windows.FontWeights]::SemiBold
+        $tbStatus.Margin = [System.Windows.Thickness]::new(8, 0, 8, 0)
+        [System.Windows.Controls.Grid]::SetColumn($tbStatus, 2)
+
         $tbDesc = New-Object System.Windows.Controls.TextBlock
         $tbDesc.Text = $description
         $tbDesc.Style = $Window.Resources['AppDescTextStyle']
         $tbDesc.ToolTip = $description
-        [System.Windows.Controls.Grid]::SetColumn($tbDesc, 2)
+        [System.Windows.Controls.Grid]::SetColumn($tbDesc, 3)
 
         $tbId = New-Object System.Windows.Controls.TextBlock
         $tbId.Text = $packageId
         $tbId.Style = $Window.Resources['AppIdTextStyle']
         $tbId.ToolTip = $packageId
-        [System.Windows.Controls.Grid]::SetColumn($tbId, 3)
+        [System.Windows.Controls.Grid]::SetColumn($tbId, 4)
 
         $row.Children.Add($tbName) | Out-Null
         $row.Children.Add($tbCategory) | Out-Null
+        $row.Children.Add($tbStatus) | Out-Null
         $row.Children.Add($tbDesc) | Out-Null
         $row.Children.Add($tbId) | Out-Null
         $checkbox.Content = $row
@@ -164,6 +289,8 @@ function Initialize-MainWindowSoftwareInstall {
         Add-Member -InputObject $checkbox -MemberType NoteProperty -Name 'SoftwareName' -Value $displayName
         Add-Member -InputObject $checkbox -MemberType NoteProperty -Name 'SoftwareCategory' -Value $category
         Add-Member -InputObject $checkbox -MemberType NoteProperty -Name 'SoftwareDescription' -Value $description
+        Add-Member -InputObject $checkbox -MemberType NoteProperty -Name 'IsInstalled' -Value $false
+        Add-Member -InputObject $checkbox -MemberType NoteProperty -Name 'StatusTextBlock' -Value $tbStatus
 
         $checkbox.Add_Checked({ Update-SoftwareSelectionStatus -Window $script:MainWindow })
         $checkbox.Add_Unchecked({ Update-SoftwareSelectionStatus -Window $script:MainWindow })
@@ -177,7 +304,7 @@ function Initialize-MainWindowSoftwareInstall {
             $panel = $w.FindName('SoftwareSelectionPanel')
             if ($panel) {
                 foreach ($child in $panel.Children) {
-                    if ($child -is [System.Windows.Controls.CheckBox] -and $child.Visibility -eq 'Visible') {
+                    if ($child -is [System.Windows.Controls.CheckBox] -and $child.Visibility -eq 'Visible' -and -not $child.IsInstalled) {
                         $child.IsChecked = $true
                     }
                 }
@@ -201,6 +328,13 @@ function Initialize-MainWindowSoftwareInstall {
         })
     }
 
+    if ($refreshBtn) {
+        $refreshBtn.Add_Click({
+            $w = $script:MainWindow
+            Update-SoftwareInstalledStatusesAsync -Window $w -ForceRefresh
+        })
+    }
+
     if ($searchBox) {
         $searchBox.Add_TextChanged({
             Update-SoftwareSearchFilter -Window $script:MainWindow
@@ -208,4 +342,5 @@ function Initialize-MainWindowSoftwareInstall {
     }
 
     Update-SoftwareSelectionStatus -Window $Window
+    Update-SoftwareInstalledStatusesAsync -Window $Window
 }

@@ -1030,6 +1030,12 @@
                                                 <TextBlock Text="%LANG:SoftwareClearSelection%" FontSize="13" VerticalAlignment="Center" Margin="0,0,0,1"/>
                                             </StackPanel>
                                         </Button>
+                                        <Button x:Name="RefreshSoftwareStatusBtn" Style="{DynamicResource SecondaryButtonStyle}" Height="32" Padding="10,0" Margin="0,0,10,0" AutomationProperties.Name="%LANG:SoftwareRefreshStatus%">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="&#xE72C;" FontFamily="{DynamicResource AppIconFontFamily}" FontSize="14" VerticalAlignment="Center" Margin="0,2,6,0"/>
+                                                <TextBlock Text="%LANG:SoftwareRefreshStatus%" FontSize="13" VerticalAlignment="Center" Margin="0,0,0,1"/>
+                                            </StackPanel>
+                                        </Button>
                                     </StackPanel>
 
                                     <Border x:Name="SoftwareSearchBorder" Grid.Column="2" ClipToBounds="True">
@@ -1064,15 +1070,17 @@
                                 <Border Grid.Row="0" Background="{DynamicResource TableHeaderColor}" BorderBrush="{DynamicResource AppBorderColor}" BorderThickness="1,1,1,0" CornerRadius="4,4,0,0">
                                     <Grid Margin="42,6,23,8">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="180"/>
-                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="170"/>
+                                            <ColumnDefinition Width="95"/>
+                                            <ColumnDefinition Width="95"/>
                                             <ColumnDefinition Width="{StaticResource AppTableDescColWidth}"/>
-                                            <ColumnDefinition Width="{StaticResource AppTableIdColWidth}"/>
+                                            <ColumnDefinition Width="220"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="%LANG:SoftwareTableHeaderName%" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource AppFgColor}" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="1" Text="%LANG:SoftwareTableHeaderCategory%" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource AppFgColor}" VerticalAlignment="Center" Margin="8,0,0,0"/>
-                                        <TextBlock Grid.Column="2" Text="%LANG:SoftwareTableHeaderDescription%" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource AppFgColor}" VerticalAlignment="Center" Margin="8,0,0,0"/>
-                                        <TextBlock Grid.Column="3" Text="%LANG:SoftwareTableHeaderPackageId%" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource AppFgColor}" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="2" Text="%LANG:SoftwareTableHeaderStatus%" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource AppFgColor}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                        <TextBlock Grid.Column="3" Text="%LANG:SoftwareTableHeaderDescription%" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource AppFgColor}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                        <TextBlock Grid.Column="4" Text="%LANG:SoftwareTableHeaderPackageId%" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource AppFgColor}" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Border>
                                 <Border Grid.Row="1" BorderBrush="{DynamicResource AppBorderColor}" CornerRadius="0,0,4,4" BorderThickness="1" Background="{DynamicResource CardBgColor}" Padding="0,1,1,1">

@@ -116,7 +116,8 @@ param (
     [switch]$EnableNumLock,
     [switch]$DisableHibernation,
     [switch]$DisableEdgeBloat,
-    [switch]$OptimizeVisualEffects
+    [switch]$OptimizeVisualEffects,
+    [switch]$CreateAdminPowerShellShortcut
 )
 
 # Check if current PowerShell environment is limited by security policies

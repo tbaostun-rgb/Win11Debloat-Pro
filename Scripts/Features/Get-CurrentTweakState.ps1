@@ -87,6 +87,9 @@ function Test-FeatureApplied {
                 return $false
             }
         }
+        'CreateAdminPowerShellShortcut' {
+            return (Test-AdminPowerShellShortcutPresent)
+        }
     }
 
     if (-not $feature.RegistryKey) { return $false }

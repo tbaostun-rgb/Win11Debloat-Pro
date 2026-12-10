@@ -728,6 +728,13 @@
       "ApplyText": "正在优化视觉效果以提升性能",
       "UndoLabel": "恢复默认视觉效果设置",
       "ApplyUndoText": "正在恢复默认视觉效果设置"
+    },
+    "CreateAdminPowerShellShortcut": {
+      "Label": "在桌面创建免 UAC 管理员 PowerShell 快捷方式",
+      "ToolTip": "注册最高权限计划任务 AdminPS，并在桌面创建 Admin PowerShell.lnk 快捷方式，双击可免 UAC 弹窗直接打开管理员 PowerShell（仅建议个人常用电脑开启）。",
+      "ApplyText": "正在创建管理员 PowerShell 桌面快捷方式",
+      "UndoLabel": "清理管理员 PowerShell 桌面快捷方式与计划任务",
+      "ApplyUndoText": "正在移除管理员 PowerShell 桌面快捷方式与计划任务"
     }
   },
   "UiGroups": {

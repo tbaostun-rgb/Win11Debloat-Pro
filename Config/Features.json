@@ -1278,6 +1278,15 @@
       "RequiresReboot": true,
       "MinVersion": null,
       "MaxVersion": null
+    },
+    {
+      "FeatureId": "CreateAdminPowerShellShortcut",
+      "Origin": "Pro",
+      "Category": "System",
+      "RegistryKey": null,
+      "RegistryUndoKey": null,
+      "MinVersion": null,
+      "MaxVersion": null
     }
   ]
 }

@@ -142,6 +142,10 @@ function Invoke-FeatureApply {
             }
             return $true
         }
+        'CreateAdminPowerShellShortcut' {
+            Write-Host "> $applyText..."
+            return (Install-AdminPowerShellShortcut)
+        }
     }
     }
     catch {
@@ -231,6 +235,10 @@ function Invoke-FeatureUndo {
                     return $false
                 }
                 return $true
+            }
+            'CreateAdminPowerShellShortcut' {
+                Write-Host "> $undoText..."
+                return (Uninstall-AdminPowerShellShortcut)
             }
         }
     }

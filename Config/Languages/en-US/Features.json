@@ -728,6 +728,13 @@
       "ApplyText": "Optimizing visual effects for performance",
       "UndoLabel": "Restore default visual effects",
       "ApplyUndoText": "Restoring default visual effects"
+    },
+    "CreateAdminPowerShellShortcut": {
+      "Label": "Create UAC-free Admin PowerShell desktop shortcut",
+      "ToolTip": "Registers an elevated scheduled task (AdminPS) and places Admin PowerShell.lnk on your desktop so double-clicking launches an elevated PowerShell without a UAC prompt (recommended for personal PCs only).",
+      "ApplyText": "Creating Admin PowerShell desktop shortcut",
+      "UndoLabel": "Remove Admin PowerShell desktop shortcut and scheduled task",
+      "ApplyUndoText": "Removing Admin PowerShell desktop shortcut and scheduled task"
     }
   },
   "UiGroups": {

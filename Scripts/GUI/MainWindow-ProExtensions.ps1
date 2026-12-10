@@ -182,12 +182,14 @@ function Initialize-MainWindowProExtensions {
             }
 
             $proFeatures = @($featuresJson.Features | Where-Object {
-                $_.Origin -eq 'Pro' -and (Test-FeatureSupportedOnBuild -Feature $_ -Build $WinVersion)
+                $_.Origin -eq 'Pro' -and
+                -not [string]::IsNullOrWhiteSpace([string]$_.Category) -and
+                (Test-FeatureSupportedOnBuild -Feature $_ -Build $WinVersion)
             })
 
             $i = 0
             foreach ($feature in $proFeatures) {
-                $categoryId = if ($categoryIdByName.ContainsKey($feature.Category)) { $categoryIdByName[$feature.Category] } else { 'System' }
+                $categoryId = if ($feature.Category -and $categoryIdByName.ContainsKey($feature.Category)) { $categoryIdByName[$feature.Category] } else { 'System' }
                 $mapping = @{ Type = 'feature'; FeatureId = $feature.FeatureId; CategoryId = $categoryId; Origin = 'Pro' }
                 $text = Get-TweakControlText -Mapping $mapping
                 $controlName = ("Feature_{0}_Combo" -f $feature.FeatureId) -replace '[^a-zA-Z0-9_]', ''

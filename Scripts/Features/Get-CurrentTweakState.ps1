@@ -81,6 +81,9 @@ function Test-FeatureApplied {
         'CreateAdminPowerShellShortcut' {
             return (Test-AdminPowerShellShortcutPresent)
         }
+        'OptimizeVisualEffects' {
+            return (Test-OptimizeVisualEffectsApplied)
+        }
     }
 
     if (-not $feature.RegistryKey) { return $false }

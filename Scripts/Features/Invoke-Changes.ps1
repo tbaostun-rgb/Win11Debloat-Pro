@@ -41,6 +41,9 @@ function Invoke-FeatureApply {
                 # Also disable telemetry scheduled tasks
                 return (Disable-TelemetryScheduledTasks)
             }
+            'OptimizeVisualEffects' {
+                return (Sync-VisualEffectsSystemParameters -Optimize $true)
+            }
         }
         return $true
     }
@@ -179,6 +182,9 @@ function Invoke-FeatureUndo {
                 'DisableTelemetry' {
                     # Also re-enable telemetry scheduled tasks.
                     return (Enable-TelemetryScheduledTasks)
+                }
+                'OptimizeVisualEffects' {
+                    return (Sync-VisualEffectsSystemParameters -Optimize $false)
                 }
             }
 

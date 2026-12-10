@@ -879,6 +879,129 @@
                     </DockPanel>
                 </TabItem>
 
+                <!-- Pro Extensions & Services Tab -->
+                <TabItem Header="%LANG:ProTabHeader%" x:Name="ProExtensionsTab">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Top" Padding="20,4,20,0">
+                            <StackPanel>
+                                <TextBlock Text="%LANG:ProTabTitle%" FontWeight="SemiBold" FontSize="24" Foreground="{DynamicResource AppFgColor}"/>
+                                <TextBlock Text="%LANG:ProTabSubtitle%" FontSize="14" Margin="0,5,0,14" Foreground="{DynamicResource AppFgColor}" TextWrapping="Wrap"/>
+
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*" MaxWidth="300"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Orientation="Horizontal" Grid.Column="0">
+                                        <Button x:Name="ServicesSafePresetBtn" Style="{DynamicResource SecondaryButtonStyle}" Height="32" Padding="10,0" Margin="0,0,8,0" AutomationProperties.Name="%LANG:ServicesSafePreset%">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="&#xE73E;" FontFamily="{DynamicResource AppIconFontFamily}" FontSize="14" VerticalAlignment="Center" Margin="0,2,6,0"/>
+                                                <TextBlock Text="%LANG:ServicesSafePreset%" FontSize="13" VerticalAlignment="Center" Margin="0,0,0,1"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button x:Name="ClearServicesSelectionBtn" Style="{DynamicResource SecondaryButtonStyle}" Height="32" Padding="10,0" Margin="0,0,8,0" AutomationProperties.Name="%LANG:ServicesClearSelection%">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="&#xE711;" FontFamily="{DynamicResource AppIconFontFamily}" FontSize="15" VerticalAlignment="Center" Margin="0,3,6,0"/>
+                                                <TextBlock Text="%LANG:ServicesClearSelection%" FontSize="13" VerticalAlignment="Center" Margin="0,0,0,1"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button x:Name="RestoreServiceBackupBtn" Style="{DynamicResource SecondaryButtonStyle}" Height="32" Padding="10,0" Margin="0,0,8,0" AutomationProperties.Name="%LANG:ServicesRestoreBackup%">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="&#xE777;" FontFamily="{DynamicResource AppIconFontFamily}" FontSize="14" VerticalAlignment="Center" Margin="0,2,6,0"/>
+                                                <TextBlock Text="%LANG:ServicesRestoreBackup%" FontSize="13" VerticalAlignment="Center" Margin="0,0,0,1"/>
+                                            </StackPanel>
+                                        </Button>
+                                    </StackPanel>
+
+                                    <Border x:Name="ProSearchBorder" Grid.Column="2" ClipToBounds="True">
+                                        <Border Style="{DynamicResource TextBoxBorderStyle}">
+                                            <Border Style="{DynamicResource TextBoxBottomBorderStyle}">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock x:Name="ProSearchPlaceholder" Grid.Column="0" Text="%LANG:ProSearchPlaceholder%" Foreground="{DynamicResource AppFgColor}" Opacity="0.7" FontSize="13" Margin="3,0,0,1" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                                    <TextBox x:Name="ProSearchBox" Grid.Column="0" Style="{DynamicResource TextBoxInputStyle}" Text="" AutomationProperties.Name="%LANG:ProSearchPlaceholder%"/>
+                                                    <TextBlock Grid.Column="1" Text="&#xE721;" FontFamily="{DynamicResource AppIconFontFamily}" FontSize="14" VerticalAlignment="Center" Margin="8,0,4,0" Foreground="{DynamicResource AppFgColor}" Opacity="0.7"/>
+                                                </Grid>
+                                            </Border>
+                                        </Border>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Margin="20,0,20,8">
+                                <StackPanel>
+                                    <!-- Pro System & Edge Tweaks Card -->
+                                    <Border BorderBrush="{DynamicResource AppBorderColor}" BorderThickness="1" CornerRadius="4" Background="{DynamicResource CardBgColor}" Padding="16,12" Margin="0,0,0,14">
+                                        <StackPanel>
+                                            <Grid Margin="0,0,0,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Orientation="Horizontal" Grid.Column="0" VerticalAlignment="Center">
+                                                    <TextBlock Text="&#xE734;" FontFamily="{DynamicResource AppIconFontFamily}" FontSize="16" Foreground="{DynamicResource ButtonBgColor}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                    <TextBlock Text="%LANG:ProTweaksSectionTitle%" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource AppFgColor}" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Grid.Column="1">
+                                                    <Button x:Name="ProTweaksSelectAllBtn" Style="{DynamicResource SecondaryButtonStyle}" Height="26" Padding="8,0" Margin="0,0,6,0" FontSize="12" Content="%LANG:ProTweaksSelectAll%"/>
+                                                    <Button x:Name="ProTweaksClearBtn" Style="{DynamicResource SecondaryButtonStyle}" Height="26" Padding="8,0" FontSize="12" Content="%LANG:ProTweaksClear%"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="16"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel x:Name="ProTweaksCol0" Grid.Column="0"/>
+                                                <StackPanel x:Name="ProTweaksCol1" Grid.Column="2"/>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Windows Services Optimization Table -->
+                                    <TextBlock Text="%LANG:ProServicesSectionTitle%" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource AppFgColor}" Margin="2,0,0,6"/>
+                                    <Border Background="{DynamicResource TableHeaderColor}" BorderBrush="{DynamicResource AppBorderColor}" BorderThickness="1,1,1,0" CornerRadius="4,4,0,0">
+                                        <Grid Margin="8,6,8,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="74"/>
+                                                <ColumnDefinition Width="240"/>
+                                                <ColumnDefinition Width="115"/>
+                                                <ColumnDefinition Width="128"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="%LANG:ServicesTableHeaderRisk%" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource AppFgColor}" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="1" Text="%LANG:ServicesTableHeaderName%" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource AppFgColor}" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                                            <TextBlock Grid.Column="2" Text="%LANG:ServicesTableHeaderCurrent%" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource AppFgColor}" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                                            <TextBlock Grid.Column="3" Text="%LANG:ServicesTableHeaderTarget%" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource AppFgColor}" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="4" Text="%LANG:ServicesTableHeaderDescription%" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource AppFgColor}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                        </Grid>
+                                    </Border>
+                                    <Border BorderBrush="{DynamicResource AppBorderColor}" CornerRadius="0,0,4,4" BorderThickness="1" Background="{DynamicResource CardBgColor}" Padding="0,1,1,1">
+                                        <StackPanel x:Name="ServicesSelectionPanel"/>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <Grid Grid.Row="1" Margin="20,0">
+                                <TextBlock x:Name="ServicesSelectionStatus" Text="" Foreground="{DynamicResource AppFgColor}" Margin="10,0,0,5" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+                            </Grid>
+                        </Grid>
+                    </DockPanel>
+                </TabItem>
+
                 <!-- Software Install Tab -->
                 <TabItem Header="%LANG:SoftwareInstallTabHeader%" x:Name="SoftwareInstallTab">
                     <DockPanel>
@@ -1107,12 +1230,13 @@
                     </StackPanel>
                 </Grid>
                 
-                <!-- Progress Indicators - Centered independently -->
+                <!-- Progress Indicators - Centered independently (clickable step navigation) -->
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Ellipse x:Name="ProgressIndicator1" Width="10" Height="10" Margin="4,0" Fill="#808080" ToolTip="%LANG:NavProgressAppRemoval%"/>
-                    <Ellipse x:Name="ProgressIndicator2" Width="10" Height="10" Margin="4,0" Fill="#808080" ToolTip="%LANG:NavProgressSystemTweaks%"/>
-                    <Ellipse x:Name="ProgressIndicator3" Width="10" Height="10" Margin="4,0" Fill="#808080" ToolTip="%LANG:NavProgressSoftwareInstall%"/>
-                    <Ellipse x:Name="ProgressIndicator4" Width="10" Height="10" Margin="4,0" Fill="#808080" ToolTip="%LANG:NavProgressDeploymentSettings%"/>
+                    <Ellipse x:Name="ProgressIndicator1" Width="11" Height="11" Margin="5,0" Fill="#808080" Cursor="Hand" ToolTip="%LANG:NavProgressAppRemoval%"/>
+                    <Ellipse x:Name="ProgressIndicator2" Width="11" Height="11" Margin="5,0" Fill="#808080" Cursor="Hand" ToolTip="%LANG:NavProgressSystemTweaks%"/>
+                    <Ellipse x:Name="ProgressIndicator3" Width="11" Height="11" Margin="5,0" Fill="#808080" Cursor="Hand" ToolTip="%LANG:NavProgressProExtensions%"/>
+                    <Ellipse x:Name="ProgressIndicator4" Width="11" Height="11" Margin="5,0" Fill="#808080" Cursor="Hand" ToolTip="%LANG:NavProgressSoftwareInstall%"/>
+                    <Ellipse x:Name="ProgressIndicator5" Width="11" Height="11" Margin="5,0" Fill="#808080" Cursor="Hand" ToolTip="%LANG:NavProgressDeploymentSettings%"/>
                 </StackPanel>
                 </Grid>
             </Grid>

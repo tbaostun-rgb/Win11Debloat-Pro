@@ -374,6 +374,7 @@ function Invoke-AllChanges {
 
     $script:AppRemovalFailures = 0
     $script:AppInstallFailures = 0
+    $script:ServiceChangeFailures = 0
     $script:FeatureFailures = 0
     $script:AppRemovalVerificationUnavailable = $false
     $script:WingetDeferredRemovals = @{}
@@ -384,6 +385,7 @@ function Invoke-AllChanges {
         if ($script:ControlParams -contains $key) { continue }
         if ($key -eq 'Apps') { continue }
         if ($key -eq 'InstallApps') { continue }
+        if ($key -eq 'ServiceChanges') { continue }
         if ($key -eq 'CreateRestorePoint') { continue }
         $applyIds += $key
     }
@@ -392,6 +394,11 @@ function Invoke-AllChanges {
     $installPackages = @()
     if ($script:Params.ContainsKey('InstallApps') -and -not [string]::IsNullOrWhiteSpace([string]$script:Params['InstallApps'])) {
         $installPackages = @($script:Params['InstallApps'] -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique)
+    }
+
+    $serviceActions = @()
+    if ($script:Params.ContainsKey('ServiceChanges') -and -not [string]::IsNullOrWhiteSpace([string]$script:Params['ServiceChanges'])) {
+        $serviceActions = @(ConvertTo-ServiceActionList -ServiceChangesSpec ([string]$script:Params['ServiceChanges']))
     }
 
     # Features passed as switches are not filtered by the GUI or the config import, so skip the ones this Windows build does not support
@@ -429,6 +436,7 @@ function Invoke-AllChanges {
     $totalSteps = $applyIds.Count + $undoIds.Count
     if ($needsBackup -and -not $script:Params.ContainsKey('SkipRegistryBackup')) { $totalSteps++ }
     if ($script:Params.ContainsKey("CreateRestorePoint")) { $totalSteps++ }
+    if ($serviceActions.Count -gt 0) { $totalSteps++ }
     if ($installPackages.Count -gt 0) { $totalSteps++ }
     $step = 0
 
@@ -507,7 +515,22 @@ function Invoke-AllChanges {
     if ($script:CancelRequested) { return }
 
     # ================================================================
-    # Phase 5: Install software
+    # Phase 5: Optimize Windows services
+    # ================================================================
+    if ($serviceActions.Count -gt 0) {
+        $step++
+        if ($script:ApplyProgressCallback) {
+            & $script:ApplyProgressCallback $step $totalSteps (Get-Translation -Key 'ApplyingServiceChanges')
+        }
+        Write-Host "> Optimizing selected Windows services..."
+        Set-SelectedServices -Actions $serviceActions | Out-Null
+        Write-Host ""
+    }
+
+    if ($script:CancelRequested) { return }
+
+    # ================================================================
+    # Phase 6: Install software
     # ================================================================
     if ($installPackages.Count -gt 0) {
         $step++
@@ -525,6 +548,11 @@ function Invoke-AllChanges {
     if ($script:AppRemovalFailures -gt 0) {
         Write-Host ""
         Write-Warning "$($script:AppRemovalFailures) app removal(s) failed. See output above for details."
+    }
+
+    if ($script:ServiceChangeFailures -gt 0) {
+        Write-Host ""
+        Write-Warning "$($script:ServiceChangeFailures) service change(s) failed. See output above for details."
     }
 
     if ($script:AppInstallFailures -gt 0) {

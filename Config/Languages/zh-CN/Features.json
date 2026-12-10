@@ -669,6 +669,10 @@
       "Label": "通过 WinGet 安装所选软件包（以逗号分隔的软件包 ID 列表）",
       "ApplyText": "正在通过 WinGet 安装所选软件"
     },
+    "ServiceChanges": {
+      "Label": "要优化的 Windows 服务启动配置（以逗号分隔的 服务名=模式 列表）",
+      "ApplyText": "正在优化所选系统服务"
+    },
     "EnableLongPaths": {
       "Label": "启用长文件路径支持（突破 260 字符限制）",
       "ToolTip": "解除 Windows 传统的 260 字符路径长度上限，减少深层目录、开发工具或解压时的路径报错。",

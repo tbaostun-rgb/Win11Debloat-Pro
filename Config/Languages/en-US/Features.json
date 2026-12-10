@@ -669,6 +669,10 @@
       "Label": "The selection of software packages to install via WinGet, specified as a comma separated list",
       "ApplyText": "Installing selected software via WinGet"
     },
+    "ServiceChanges": {
+      "Label": "The selection of Windows service startup changes, specified as comma separated Name=Mode pairs",
+      "ApplyText": "Optimizing selected Windows services"
+    },
     "EnableLongPaths": {
       "Label": "Enable long file paths (over 260 characters)",
       "ToolTip": "Removes the legacy 260-character MAX_PATH limit in Windows for applications and developer tools.",

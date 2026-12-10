@@ -1187,6 +1187,16 @@
     },
     {
       "FeatureId": "InstallApps",
+      "Origin": "Pro",
+      "Category": null,
+      "RegistryKey": null,
+      "RegistryUndoKey": null,
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "ServiceChanges",
+      "Origin": "Pro",
       "Category": null,
       "RegistryKey": null,
       "RegistryUndoKey": null,
@@ -1195,6 +1205,7 @@
     },
     {
       "FeatureId": "EnableLongPaths",
+      "Origin": "Pro",
       "Category": "System",
       "RegistryKey": "Enable_Long_Paths.reg",
       "RegistryUndoKey": "Disable_Long_Paths.reg",
@@ -1204,6 +1215,7 @@
     },
     {
       "FeatureId": "DisableWPBT",
+      "Origin": "Pro",
       "Category": "System",
       "RegistryKey": "Disable_WPBT.reg",
       "RegistryUndoKey": "Enable_WPBT.reg",
@@ -1213,6 +1225,7 @@
     },
     {
       "FeatureId": "DisableConsumerFeatures",
+      "Origin": "Pro",
       "Category": "Privacy & Suggested Content",
       "RegistryKey": "Disable_Consumer_Features.reg",
       "RegistryUndoKey": "Enable_Consumer_Features.reg",
@@ -1221,6 +1234,7 @@
     },
     {
       "FeatureId": "DisableBackgroundApps",
+      "Origin": "Pro",
       "Category": "System",
       "RegistryKey": "Disable_Background_Apps.reg",
       "RegistryUndoKey": "Enable_Background_Apps.reg",
@@ -1229,6 +1243,7 @@
     },
     {
       "FeatureId": "EnableNumLock",
+      "Origin": "Pro",
       "Category": "System",
       "RegistryKey": "Enable_NumLock.reg",
       "RegistryUndoKey": "Disable_NumLock.reg",
@@ -1237,6 +1252,7 @@
     },
     {
       "FeatureId": "DisableHibernation",
+      "Origin": "Pro",
       "Category": "System",
       "RegistryKey": null,
       "RegistryUndoKey": null,
@@ -1245,6 +1261,7 @@
     },
     {
       "FeatureId": "DisableEdgeBloat",
+      "Origin": "Pro",
       "Category": "Privacy & Suggested Content",
       "RegistryKey": "Disable_Edge_Bloat.reg",
       "RegistryUndoKey": "Enable_Edge_Bloat.reg",
@@ -1253,6 +1270,7 @@
     },
     {
       "FeatureId": "OptimizeVisualEffects",
+      "Origin": "Pro",
       "Category": "Appearance",
       "RegistryKey": "Optimize_Visual_Effects.reg",
       "RegistryUndoKey": "Reset_Visual_Effects.reg",

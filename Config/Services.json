@@ -1,0 +1,167 @@
+{
+  "Version": "1.0",
+  "Services": [
+    {
+      "ServiceName": "DiagTrack",
+      "DisplayName": "Connected User Experiences and Telemetry",
+      "DisplayNameZh": "连接的用户体验和遥测 (DiagTrack)",
+      "RiskLevel": "Safe",
+      "RecommendedMode": "Disabled",
+      "Description": "Collects and transmits diagnostic and usage telemetry data to Microsoft.",
+      "DescriptionZh": "收集并向微软上传诊断与使用情况遥测数据。推荐禁用。"
+    },
+    {
+      "ServiceName": "dmwappushservice",
+      "DisplayName": "Device Management WAP Push Routing",
+      "DisplayNameZh": "设备管理 WAP 推送消息路由 (dmwappushservice)",
+      "RiskLevel": "Safe",
+      "RecommendedMode": "Disabled",
+      "Description": "Routes Wireless Application Protocol push messages for device telemetry and MDM.",
+      "DescriptionZh": "用于设备遥测和 MDM 的 WAP 推送路由，个人电脑可安全禁用。"
+    },
+    {
+      "ServiceName": "MapsBroker",
+      "DisplayName": "Downloaded Maps Manager",
+      "DisplayNameZh": "已下载的地图管理器 (MapsBroker)",
+      "RiskLevel": "Safe",
+      "RecommendedMode": "Manual",
+      "Description": "Manages background updates for Windows offline maps.",
+      "DescriptionZh": "后台检查更新 Windows 离线地图，不用内置地图可设为手动或禁用。"
+    },
+    {
+      "ServiceName": "RetailDemo",
+      "DisplayName": "Retail Demo Service",
+      "DisplayNameZh": "零售演示服务 (RetailDemo)",
+      "RiskLevel": "Safe",
+      "RecommendedMode": "Disabled",
+      "Description": "Controls device retail demo mode used in physical stores.",
+      "DescriptionZh": "仅用于实体店展示样机演示模式，个人设备可安全禁用。"
+    },
+    {
+      "ServiceName": "RemoteRegistry",
+      "DisplayName": "Remote Registry",
+      "DisplayNameZh": "远程注册表 (RemoteRegistry)",
+      "RiskLevel": "Safe",
+      "RecommendedMode": "Disabled",
+      "Description": "Allows remote users to modify registry settings on this computer.",
+      "DescriptionZh": "允许远程计算机修改本机注册表，关闭可提升系统安全性。"
+    },
+    {
+      "ServiceName": "WerSvc",
+      "DisplayName": "Windows Error Reporting Service",
+      "DisplayNameZh": "Windows 错误报告服务 (WerSvc)",
+      "RiskLevel": "Safe",
+      "RecommendedMode": "Manual",
+      "Description": "Collects and reports application crash diagnostics.",
+      "DescriptionZh": "在程序崩溃时收集和上传错误报告，改为手动按需即可。"
+    },
+    {
+      "ServiceName": "PcaSvc",
+      "DisplayName": "Program Compatibility Assistant",
+      "DisplayNameZh": "程序兼容性助手 (PcaSvc)",
+      "RiskLevel": "Safe",
+      "RecommendedMode": "Manual",
+      "Description": "Monitors older programs for known compatibility issues.",
+      "DescriptionZh": "监测旧版软件兼容性问题，改为手动按需启动即可。"
+    },
+    {
+      "ServiceName": "SysMain",
+      "DisplayName": "SysMain (Superfetch)",
+      "DisplayNameZh": "SysMain 内存预读 (SysMain)",
+      "RiskLevel": "Optional",
+      "RecommendedMode": "Disabled",
+      "Description": "Preloads frequently used apps into memory. Safe to disable on NVMe SSDs; keep enabled on HDDs.",
+      "DescriptionZh": "将常用程序预加载到内存。NVMe 固态盘可按需关闭以减少后台读写；机械盘建议保留。"
+    },
+    {
+      "ServiceName": "Spooler",
+      "DisplayName": "Print Spooler",
+      "DisplayNameZh": "打印后台处理程序 (Spooler)",
+      "RiskLevel": "Optional",
+      "RecommendedMode": "Manual",
+      "Description": "Manages print jobs and virtual PDF printers. Disable/Manual only if you never print or use Print to PDF.",
+      "DescriptionZh": "管理实体打印机与“Print to PDF”虚拟打印。仅在完全不用打印功能时更改。"
+    },
+    {
+      "ServiceName": "Fax",
+      "DisplayName": "Fax",
+      "DisplayNameZh": "传真服务 (Fax)",
+      "RiskLevel": "Optional",
+      "RecommendedMode": "Disabled",
+      "Description": "Enables sending and receiving faxes via modem/device.",
+      "DescriptionZh": "支持发送和接收传真，现代电脑一般不用。"
+    },
+    {
+      "ServiceName": "bthserv",
+      "DisplayName": "Bluetooth Support Service",
+      "DisplayNameZh": "蓝牙支持服务 (bthserv)",
+      "RiskLevel": "Optional",
+      "RecommendedMode": "Manual",
+      "Description": "Supports Bluetooth device discovery and pairing. Do not disable if you use Bluetooth headphones/mice.",
+      "DescriptionZh": "管理蓝牙设备配对与连接。若使用蓝牙耳机/键鼠/传文件请勿禁用。"
+    },
+    {
+      "ServiceName": "WbioSrvc",
+      "DisplayName": "Windows Biometric Service",
+      "DisplayNameZh": "Windows 生物识别服务 (WbioSrvc)",
+      "RiskLevel": "Optional",
+      "RecommendedMode": "Manual",
+      "Description": "Handles fingerprint and Windows Hello face recognition. Do not disable if you use biometric login.",
+      "DescriptionZh": "负责指纹与 Windows Hello 人脸登录。使用生物识别登录请保留。"
+    },
+    {
+      "ServiceName": "TermService",
+      "DisplayName": "Remote Desktop Services",
+      "DisplayNameZh": "远程桌面服务 (TermService)",
+      "RiskLevel": "Optional",
+      "RecommendedMode": "Manual",
+      "Description": "Allows incoming Remote Desktop (RDP) connections to this PC.",
+      "DescriptionZh": "允许其他设备通过远程桌面 (RDP) 连入本机，不需要远程控制本机时可改手动或禁用。"
+    },
+    {
+      "ServiceName": "WSearch",
+      "DisplayName": "Windows Search",
+      "DisplayNameZh": "Windows 搜索索引 (WSearch)",
+      "RiskLevel": "Optional",
+      "RecommendedMode": "Disabled",
+      "Description": "Maintains file and Start Menu search index. Disabling saves disk IO but slows Explorer & Start search significantly.",
+      "DescriptionZh": "维护文件与开始菜单搜索索引。关闭可减少磁盘占用，但会导致搜文件和搜应用明显变慢，请按需慎选。"
+    },
+    {
+      "ServiceName": "XblAuthManager",
+      "DisplayName": "Xbox Live Auth Manager",
+      "DisplayNameZh": "Xbox Live 身份验证管理器 (XblAuthManager)",
+      "RiskLevel": "Optional",
+      "RecommendedMode": "Manual",
+      "Description": "Authenticates Xbox Live & Microsoft Store game logins. Keep Manual/Automatic if playing PC Game Pass.",
+      "DescriptionZh": "用于 Xbox 与微软商店游戏账号登录。不玩微软商店游戏可改手动或禁用。"
+    },
+    {
+      "ServiceName": "XblGameSave",
+      "DisplayName": "Xbox Live Game Save",
+      "DisplayNameZh": "Xbox Live 游戏云存档 (XblGameSave)",
+      "RiskLevel": "Optional",
+      "RecommendedMode": "Manual",
+      "Description": "Syncs Xbox Live game save data. Keep if using Xbox / PC Game Pass cloud saves.",
+      "DescriptionZh": "同步 Xbox 游戏云存档。不玩 Xbox/MS Store 游戏可改手动或禁用。"
+    },
+    {
+      "ServiceName": "XboxGipSvc",
+      "DisplayName": "Xbox Accessory Management",
+      "DisplayNameZh": "Xbox 配件管理服务 (XboxGipSvc)",
+      "RiskLevel": "Optional",
+      "RecommendedMode": "Manual",
+      "Description": "Manages connected Xbox One/Series wireless accessories.",
+      "DescriptionZh": "管理专用协议的 Xbox 手柄/配件。不使用 Xbox 配件可改手动或禁用。"
+    },
+    {
+      "ServiceName": "XboxNetApiSvc",
+      "DisplayName": "Xbox Live Networking Service",
+      "DisplayNameZh": "Xbox Live 网络服务 (XboxNetApiSvc)",
+      "RiskLevel": "Optional",
+      "RecommendedMode": "Manual",
+      "Description": "Supports Xbox Live multiplayer connectivity.",
+      "DescriptionZh": "支持 Xbox Live 多人联机通信。不使用 Xbox 联机功能可改手动或禁用。"
+    }
+  ]
+}

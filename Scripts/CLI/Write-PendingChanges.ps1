@@ -36,6 +36,14 @@ function Write-PendingChanges {
                 }
                 continue
             }
+            'ServiceChanges' {
+                $services = @($script:Params['ServiceChanges'] -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+                if ($services.Count -gt 0) {
+                    Write-Output "- Optimize $($services.Count) Windows service(s):"
+                    Write-Host ($services -join ', ') -ForegroundColor DarkGray
+                }
+                continue
+            }
             'CreateRestorePoint' {
                 continue
             }

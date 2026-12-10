@@ -14,7 +14,7 @@ function Save-Settings {
     }
     
     foreach ($param in $script:Params.Keys) {
-        if ($script:ControlParams -notcontains $param -and ($script:Features.ContainsKey($param) -or $param -eq 'InstallApps')) {
+        if ($script:ControlParams -notcontains $param -and ($script:Features.ContainsKey($param) -or $param -in @('InstallApps', 'ServiceChanges'))) {
             $value = $script:Params[$param]
 
             $settings.Settings += @{

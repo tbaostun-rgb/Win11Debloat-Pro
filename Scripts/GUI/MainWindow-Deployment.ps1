@@ -116,6 +116,13 @@ function New-Overview {
         $changesList += Get-Translation -Key 'DeployChangeRemoveApps' -Count $selectedAppsCount -FormatArgs @($selectedAppsCount)
     }
 
+    if ($Window -and (Get-Command Get-SelectedServiceActions -ErrorAction SilentlyContinue)) {
+        $selectedServicesCount = @(Get-SelectedServiceActions -Window $Window).Count
+        if ($selectedServicesCount -gt 0) {
+            $changesList += Get-Translation -Key 'DeployChangeOptimizeServices' -Count $selectedServicesCount -FormatArgs @($selectedServicesCount)
+        }
+    }
+
     if ($Window -and (Get-Command Get-SelectedSoftwarePackages -ErrorAction SilentlyContinue)) {
         $selectedSoftwareCount = @(Get-SelectedSoftwarePackages -Window $Window).Count
         if ($selectedSoftwareCount -gt 0) {
@@ -242,6 +249,7 @@ function Get-CategoryTweakPresetMap {
 
     foreach ($controlName in $script:UiControlMappings.Keys) {
         $mapping = $script:UiControlMappings[$controlName]
+        if ($mapping.Origin -eq 'Pro') { continue }
         if ($mapping.CategoryId -ne $CategoryId) { continue }
 
         $control = $Window.FindName($controlName)

@@ -17,6 +17,7 @@ Describe 'XAML UI contracts' {
         $receiverSchemas = @{
             'Show-MainWindow.ps1' = @{ window = 'MainWindow.xaml' }
             'MainWindow-AppSelection.ps1' = @{ window = 'MainWindow.xaml'; w = 'MainWindow.xaml' }
+            'MainWindow-ProExtensions.ps1' = @{ Window = 'MainWindow.xaml'; w = 'MainWindow.xaml' }
             'MainWindow-SoftwareInstall.ps1' = @{ Window = 'MainWindow.xaml'; w = 'MainWindow.xaml' }
             'MainWindow-Deployment.ps1' = @{ window = 'MainWindow.xaml' }
             'MainWindow-Localization.ps1' = @{ window = 'MainWindow.xaml' }

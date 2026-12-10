@@ -18,6 +18,7 @@ param (
     [string]$Config,
     [string]$Apps,
     [string]$InstallApps,
+    [string]$ServiceChanges,
     [string]$AppRemovalTarget,
     [switch]$RemoveApps,
     [switch]$RemoveGamingApps,

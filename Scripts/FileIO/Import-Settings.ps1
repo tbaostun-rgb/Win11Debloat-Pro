@@ -27,6 +27,11 @@ function Import-Settings {
             continue
         }
 
+        if ($setting.Name -eq 'ServiceChanges' -and -not [string]::IsNullOrWhiteSpace([string]$setting.Value)) {
+            Add-Parameter 'ServiceChanges' ([string]$setting.Value)
+            continue
+        }
+
         $feature = $script:Features[$setting.Name]
 
         # Skip unknown settings that aren't defined in Features.json

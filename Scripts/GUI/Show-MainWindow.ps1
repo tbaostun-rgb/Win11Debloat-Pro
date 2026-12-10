@@ -519,6 +519,13 @@ function Show-MainWindow {
                 $e.Handled = $true
             }
             elseif ($tabControl.SelectedIndex -eq 3) {
+                $proSearchBox = $window.FindName('ProSearchBox')
+                if ($proSearchBox) {
+                    $proSearchBox.Focus()
+                    $e.Handled = $true
+                }
+            }
+            elseif ($tabControl.SelectedIndex -eq 4) {
                 $softwareSearchBox = $window.FindName('SoftwareSearchBox')
                 if ($softwareSearchBox) {
                     $softwareSearchBox.Focus()
@@ -547,6 +554,28 @@ function Show-MainWindow {
             Invoke-NavigationUpdate
         }
     })
+
+    # Clickable bottom progress indicators for direct step navigation
+    $navIndicators = @(
+        @{ Control = $window.FindName('ProgressIndicator1'); TabIndex = 1 },
+        @{ Control = $window.FindName('ProgressIndicator2'); TabIndex = 2 },
+        @{ Control = $window.FindName('ProgressIndicator3'); TabIndex = 3 },
+        @{ Control = $window.FindName('ProgressIndicator4'); TabIndex = 4 },
+        @{ Control = $window.FindName('ProgressIndicator5'); TabIndex = 5 }
+    )
+    foreach ($item in $navIndicators) {
+        if ($item.Control) {
+            $item.Control.Tag = $item.TabIndex
+            $item.Control.Add_MouseLeftButtonUp({
+                param($sender, $e)
+                Hide-Bubble -Immediate
+                if ($sender.Tag -is [int] -and $sender.Tag -lt $tabControl.Items.Count) {
+                    $tabControl.SelectedIndex = $sender.Tag
+                    Invoke-NavigationUpdate
+                }
+            })
+        }
+    }
 
     # ---- User selection combo ----
     $userSelectionCombo.Add_SelectionChanged({
@@ -696,6 +725,14 @@ function Show-MainWindow {
             Add-Parameter 'AppRemovalTarget' $scopeTarget
         }
 
+        # Service Optimization - collect selected changes
+        $selectedServices = @(Get-SelectedServiceActions -Window $window)
+        $hasServiceSelection = ($selectedServices.Count -gt 0)
+        if ($hasServiceSelection) {
+            $serviceSpec = ($selectedServices | ForEach-Object { "$($_.ServiceName)=$($_.TargetMode)" }) -join ','
+            Add-Parameter 'ServiceChanges' $serviceSpec
+        }
+
         # Software Install - collect selected packages
         $selectedSoftware = @(Get-SelectedSoftwarePackages -Window $window)
         $hasSoftwareSelection = ($selectedSoftware.Count -gt 0)
@@ -713,7 +750,7 @@ function Show-MainWindow {
             $script:UndoParams[[string]$tweakAction.FeatureId] = $true
         }
 
-        if (-not $hasAppSelection -and -not $hasSoftwareSelection -and $selectedForwardFeatureIds.Count -eq 0 -and $script:UndoParams.Count -eq 0) {
+        if (-not $hasAppSelection -and -not $hasServiceSelection -and -not $hasSoftwareSelection -and $selectedForwardFeatureIds.Count -eq 0 -and $script:UndoParams.Count -eq 0) {
             Show-MessageBox -Message (Get-Translation -Key 'NoChangesSelectedMessage') -Title (Get-Translation -Key 'NoChangesSelectedTitle') -Button 'OK' -Icon 'Information'
             return
         }
@@ -767,12 +804,13 @@ function Show-MainWindow {
     $window.Add_Loaded({
         try {
             & $updateHomeContentPosition
-            New-DynamicTweakControls -Window $window -WinVersion $WinVersion
-            Set-CurrentTweakStateInUi -Window $window
-            Update-TweaksResponsiveColumns -Window $window
-
             $lastUsedSettingsJson = Import-JsonFile -filePath $script:SavedSettingsFilePath -expectedVersion "1.0" -optionalFile
             $defaultsJson = Import-JsonFile -filePath $script:DefaultSettingsFilePath -expectedVersion "1.0"
+
+            New-DynamicTweakControls -Window $window -WinVersion $WinVersion
+            Initialize-MainWindowProExtensions -Window $window -WinVersion $WinVersion -LastUsedSettingsJson $lastUsedSettingsJson
+            Set-CurrentTweakStateInUi -Window $window
+            Update-TweaksResponsiveColumns -Window $window
 
             $script:SavedAppIds = Get-SavedAppIdsFromSettingsJson -SettingsJson $lastUsedSettingsJson
             $savedInstallAppIds = Get-SavedInstallAppsFromSettingsJson -SettingsJson $lastUsedSettingsJson

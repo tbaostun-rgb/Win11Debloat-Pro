@@ -31,11 +31,12 @@ function Update-NavigationButtons {
     }
 
     # Update progress indicators
-    # Tab indices: 0=Home, 1=App Removal, 2=Tweaks, 3=Software Install, 4=Deployment Settings
+    # Tab indices: 0=Home, 1=App Removal, 2=Tweaks, 3=Pro Extensions & Services, 4=Software Install, 5=Deployment Settings
     $progressIndicator1 = $Window.FindName('ProgressIndicator1') # App Removal
     $progressIndicator2 = $Window.FindName('ProgressIndicator2') # Tweaks
-    $progressIndicator3 = $Window.FindName('ProgressIndicator3') # Software Install
-    $progressIndicator4 = $Window.FindName('ProgressIndicator4') # Deployment Settings
+    $progressIndicator3 = $Window.FindName('ProgressIndicator3') # Pro Extensions & Services
+    $progressIndicator4 = $Window.FindName('ProgressIndicator4') # Software Install
+    $progressIndicator5 = $Window.FindName('ProgressIndicator5') # Deployment Settings
     $bottomNavGrid = $Window.FindName('BottomNavGrid')
 
     # Hide bottom navigation on home page
@@ -47,7 +48,6 @@ function Update-NavigationButtons {
     }
 
     # Update indicator colors based on current tab
-    # Indicator 1 (App Removal) - tab index 1
     if ($currentIndex -ge 1) {
         $progressIndicator1.Fill = $Window.Resources['ProgressActiveColor']
     }
@@ -55,7 +55,6 @@ function Update-NavigationButtons {
         $progressIndicator1.Fill = $Window.Resources['ProgressInactiveColor']
     }
 
-    # Indicator 2 (Tweaks) - tab index 2
     if ($currentIndex -ge 2) {
         $progressIndicator2.Fill = $Window.Resources['ProgressActiveColor']
     }
@@ -63,7 +62,6 @@ function Update-NavigationButtons {
         $progressIndicator2.Fill = $Window.Resources['ProgressInactiveColor']
     }
 
-    # Indicator 3 (Software Install) - tab index 3
     if ($currentIndex -ge 3) {
         $progressIndicator3.Fill = $Window.Resources['ProgressActiveColor']
     }
@@ -71,13 +69,21 @@ function Update-NavigationButtons {
         $progressIndicator3.Fill = $Window.Resources['ProgressInactiveColor']
     }
 
-    # Indicator 4 (Deployment Settings) - tab index 4
     if ($progressIndicator4) {
         if ($currentIndex -ge 4) {
             $progressIndicator4.Fill = $Window.Resources['ProgressActiveColor']
         }
         else {
             $progressIndicator4.Fill = $Window.Resources['ProgressInactiveColor']
+        }
+    }
+
+    if ($progressIndicator5) {
+        if ($currentIndex -ge 5) {
+            $progressIndicator5.Fill = $Window.Resources['ProgressActiveColor']
+        }
+        else {
+            $progressIndicator5.Fill = $Window.Resources['ProgressInactiveColor']
         }
     }
 }

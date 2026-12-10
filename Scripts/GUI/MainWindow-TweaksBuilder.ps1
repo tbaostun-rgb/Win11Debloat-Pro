@@ -349,7 +349,7 @@ function New-DynamicTweakControls {
     if ($featuresJson.UiGroups) {
         foreach ($g in $featuresJson.UiGroups) { if ($g.Category) { $categoriesPresent[$g.Category] = $true } }
     }
-    foreach ($f in $featuresJson.Features) { if ($f.Category) { $categoriesPresent[$f.Category] = $true } }
+    foreach ($f in $featuresJson.Features) { if ($f.Category -and $f.Origin -ne 'Pro') { $categoriesPresent[$f.Category] = $true } }
 
     # Create cards in the order defined in Features.json Categories.
     $orderedCategories = @($featuresJson.Categories | Where-Object {
@@ -390,6 +390,7 @@ function New-DynamicTweakControls {
         # Add individual features for this category
         $featureIndex = 0
         foreach ($feature in $featuresJson.Features) {
+            if ($feature.Origin -eq 'Pro') { $featureIndex++; continue }
             if ($feature.Category -ne $categoryName) { $featureIndex++; continue }
 
             # Check version and feature compatibility using Features.json
@@ -550,6 +551,7 @@ function Reset-TweaksToSystemState {
     if (-not $script:UiControlMappings) { return }
 
     foreach ($controlName in $script:UiControlMappings.Keys) {
+        if ($script:UiControlMappings[$controlName].Origin -eq 'Pro') { continue }
         $control = $Window.FindName($controlName)
         if (-not $control) { continue }
 
@@ -644,6 +646,7 @@ function Clear-TweakSelections {
     if (-not $script:UiControlMappings) { return }
 
     foreach ($controlName in $script:UiControlMappings.Keys) {
+        if ($script:UiControlMappings[$controlName].Origin -eq 'Pro') { continue }
         $control = $Window.FindName($controlName)
         if ($control -is [System.Windows.Controls.CheckBox]) {
             $control.IsChecked = $false

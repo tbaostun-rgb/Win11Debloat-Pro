@@ -1278,6 +1278,15 @@
       "RegistryUndoKey": null,
       "MinVersion": null,
       "MaxVersion": null
+    },
+    {
+      "FeatureId": "CleanExplorerFolders",
+      "Origin": "Pro",
+      "Category": "File Explorer",
+      "RegistryKey": null,
+      "RegistryUndoKey": null,
+      "MinVersion": 22000,
+      "MaxVersion": null
     }
   ]
 }

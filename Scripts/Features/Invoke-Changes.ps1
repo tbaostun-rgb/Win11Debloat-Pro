@@ -136,6 +136,10 @@ function Invoke-FeatureApply {
             Write-Host "> $applyText..."
             return (Install-AdminPowerShellShortcut)
         }
+        'CleanExplorerFolders' {
+            Write-Host "> $applyText..."
+            return (Invoke-CleanExplorerFolders)
+        }
     }
     }
     catch {
@@ -219,6 +223,10 @@ function Invoke-FeatureUndo {
             'CreateAdminPowerShellShortcut' {
                 Write-Host "> $undoText..."
                 return (Uninstall-AdminPowerShellShortcut)
+            }
+            'CleanExplorerFolders' {
+                Write-Host "> $undoText..."
+                return (Restore-ExplorerFolders)
             }
         }
     }

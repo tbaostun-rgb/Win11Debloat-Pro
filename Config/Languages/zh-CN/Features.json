@@ -728,6 +728,13 @@
       "ApplyText": "正在创建管理员 PowerShell 桌面快捷方式",
       "UndoLabel": "清理管理员 PowerShell 桌面快捷方式与计划任务",
       "ApplyUndoText": "正在移除管理员 PowerShell 桌面快捷方式与计划任务"
+    },
+    "CleanExplorerFolders": {
+      "Label": "隐藏“此电脑”常用文件夹并取消固定快速访问的图片/音乐/视频",
+      "ToolTip": "移除“此电脑”中视频、图片、文档、下载、音乐、桌面的多余挂载项（适配 Win11 新版本），并从左侧快速访问中取消固定图片、音乐和视频，仅保留桌面/下载/文档。",
+      "ApplyText": "正在清理“此电脑”文件夹及快速访问媒体固定项",
+      "UndoLabel": "恢复快速访问的图片/音乐/视频固定项",
+      "ApplyUndoText": "正在恢复快速访问的图片/音乐/视频固定项"
     }
   },
   "UiGroups": {

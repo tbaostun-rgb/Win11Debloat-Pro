@@ -81,6 +81,9 @@ function Test-FeatureApplied {
         'CreateAdminPowerShellShortcut' {
             return (Test-AdminPowerShellShortcutPresent)
         }
+        'CleanExplorerFolders' {
+            return (Test-ExplorerFoldersCleaned)
+        }
         'OptimizeVisualEffects' {
             return (Test-OptimizeVisualEffectsApplied)
         }

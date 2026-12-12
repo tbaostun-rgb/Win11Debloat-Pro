@@ -728,6 +728,13 @@
       "ApplyText": "Creating Admin PowerShell desktop shortcut",
       "UndoLabel": "Remove Admin PowerShell desktop shortcut and scheduled task",
       "ApplyUndoText": "Removing Admin PowerShell desktop shortcut and scheduled task"
+    },
+    "CleanExplorerFolders": {
+      "Label": "Hide This PC user folders & unpin Pictures/Music/Videos from Quick Access",
+      "ToolTip": "Removes redundant user folder namespace entries from This PC (compatible with newer Windows 11 builds) and unpins Pictures, Music, and Videos from Quick Access while keeping Desktop, Downloads, and Documents.",
+      "ApplyText": "Cleaning This PC folders and Quick Access media pins",
+      "UndoLabel": "Re-pin Pictures/Music/Videos to Quick Access",
+      "ApplyUndoText": "Re-pinning Pictures/Music/Videos to Quick Access"
     }
   },
   "UiGroups": {

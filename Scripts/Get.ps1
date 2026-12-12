@@ -116,7 +116,8 @@ param (
     [switch]$EnableNumLock,
     [switch]$DisableEdgeBloat,
     [switch]$OptimizeVisualEffects,
-    [switch]$CreateAdminPowerShellShortcut
+    [switch]$CreateAdminPowerShellShortcut,
+    [switch]$CleanExplorerFolders
 )
 
 # Check if current PowerShell environment is limited by security policies

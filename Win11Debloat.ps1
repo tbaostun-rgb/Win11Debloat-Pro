@@ -114,7 +114,8 @@ param (
     [switch]$EnableNumLock,
     [switch]$DisableEdgeBloat,
     [switch]$OptimizeVisualEffects,
-    [switch]$CreateAdminPowerShellShortcut
+    [switch]$CreateAdminPowerShellShortcut,
+    [switch]$CleanExplorerFolders
 )
 
 # Win11Debloat depends on Windows PowerShell 5.1 cmdlets (the Appx module's Get-AppxPackage /
@@ -418,6 +419,7 @@ if (-not $script:WingetInstalled -and -not $Silent) {
 . "$PSScriptRoot/Scripts/Features/Telemetry-ScheduledTasks.ps1"
 . "$PSScriptRoot/Scripts/Features/AdminPowerShell-Shortcut.ps1"
 . "$PSScriptRoot/Scripts/Features/VisualEffects-Helper.ps1"
+. "$PSScriptRoot/Scripts/Features/Explorer-FoldersHelper.ps1"
 . "$PSScriptRoot/Scripts/Features/Windows-OptionalFeatures.ps1"
 . "$PSScriptRoot/Scripts/Features/Import-RegistryFile.ps1"
 . "$PSScriptRoot/Scripts/Features/Replace-StartMenu.ps1"

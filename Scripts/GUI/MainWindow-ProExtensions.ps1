@@ -150,10 +150,10 @@ function Get-ServiceTargetComboIndex {
         return 0
     }
 
-    return switch ($TargetMode) {
-        'Manual'   { 1 }
-        'Disabled' { 2 }
-        default    { 0 }
+    switch ($TargetMode) {
+        'Manual'   { return 1 }
+        'Disabled' { return 2 }
+        default    { return 0 }
     }
 }
 

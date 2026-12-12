@@ -344,12 +344,20 @@ function New-DynamicTweakControls {
         return $panel
     }
 
+    # Hide upstream UI items that are superseded by Pro tweaks, blocked by UCPD, or unwanted in GUI
+    $hiddenUiFeatureIds = @('DisableAnimations', 'EnableDarkMode')
+    $hiddenUiGroupIds   = @('SearchIcon')
+
     # Determine categories present (from lists and features)
     $categoriesPresent = @{}
     if ($featuresJson.UiGroups) {
-        foreach ($g in $featuresJson.UiGroups) { if ($g.Category) { $categoriesPresent[$g.Category] = $true } }
+        foreach ($g in $featuresJson.UiGroups) {
+            if ($g.Category -and ($hiddenUiGroupIds -notcontains $g.GroupId)) { $categoriesPresent[$g.Category] = $true }
+        }
     }
-    foreach ($f in $featuresJson.Features) { if ($f.Category -and $f.Origin -ne 'Pro') { $categoriesPresent[$f.Category] = $true } }
+    foreach ($f in $featuresJson.Features) {
+        if ($f.Category -and $f.Origin -ne 'Pro' -and ($hiddenUiFeatureIds -notcontains $f.FeatureId)) { $categoriesPresent[$f.Category] = $true }
+    }
 
     # Create cards in the order defined in Features.json Categories.
     $orderedCategories = @($featuresJson.Categories | Where-Object {
@@ -376,7 +384,7 @@ function New-DynamicTweakControls {
         if ($featuresJson.UiGroups) {
             $groupIndex = 0
             foreach ($group in $featuresJson.UiGroups) {
-                if ($group.Category -ne $categoryName) { $groupIndex++; continue }
+                if ($group.Category -ne $categoryName -or ($hiddenUiGroupIds -contains $group.GroupId)) { $groupIndex++; continue }
                 $categoryItems += [PSCustomObject]@{
                     Type          = 'group'
                     Data          = $group
@@ -390,7 +398,7 @@ function New-DynamicTweakControls {
         # Add individual features for this category
         $featureIndex = 0
         foreach ($feature in $featuresJson.Features) {
-            if ($feature.Origin -eq 'Pro') { $featureIndex++; continue }
+            if ($feature.Origin -eq 'Pro' -or ($hiddenUiFeatureIds -contains $feature.FeatureId)) { $featureIndex++; continue }
             if ($feature.Category -ne $categoryName) { $featureIndex++; continue }
 
             # Check version and feature compatibility using Features.json

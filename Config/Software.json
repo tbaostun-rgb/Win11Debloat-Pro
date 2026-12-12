@@ -44,6 +44,20 @@
         "RustDesk"
       ],
       "SelectedByDefault": false
+    },
+    {
+      "PackageId": "TeamViewer.TeamViewer",
+      "DisplayName": "TeamViewer",
+      "Category": "Remote Desktop",
+      "Description": "Remote desktop access, screen sharing, and technical support tool",
+      "SelectedByDefault": false
+    },
+    {
+      "PackageId": "XnSoft.XnViewMP",
+      "DisplayName": "XnView MP",
+      "Category": "Graphics",
+      "Description": "Versatile image viewer, photo organizer, and batch image converter",
+      "SelectedByDefault": false
     }
   ]
 }

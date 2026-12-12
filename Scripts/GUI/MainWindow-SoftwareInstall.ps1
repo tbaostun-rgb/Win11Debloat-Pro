@@ -132,6 +132,39 @@ function Set-SoftwareRowInstalledStatus {
     }
 }
 
+function Update-SoftwarePanelRowStatuses {
+    param(
+        [System.Windows.Window]$Window,
+        $InstalledList = $null,
+        [bool]$UncheckInstalled = $false
+    )
+
+    if (-not $Window) { return }
+    $panel = $Window.FindName('SoftwareSelectionPanel')
+    if (-not $panel) { return }
+
+    foreach ($child in $panel.Children) {
+        if ($child -isnot [System.Windows.Controls.CheckBox]) { continue }
+        $entry = $child.SoftwareEntry
+        $hasLocalDetect = ($entry -and ($entry.DetectExePaths -or $entry.DetectUninstallNames))
+
+        if (Test-SoftwareEntryInstalled -Entry $entry -PackageId ([string]$child.Tag) -InstalledList $InstalledList) {
+            Set-SoftwareRowInstalledStatus -Window $Window -CheckBox $child -State 'Installed'
+            if ($UncheckInstalled -and $child.IsChecked) {
+                $child.IsChecked = $false
+            }
+        }
+        elseif ($null -ne $InstalledList -or $hasLocalDetect) {
+            Set-SoftwareRowInstalledStatus -Window $Window -CheckBox $child -State 'NotInstalled'
+        }
+        else {
+            Set-SoftwareRowInstalledStatus -Window $Window -CheckBox $child -State 'Unavailable'
+        }
+    }
+
+    Update-SoftwareSelectionStatus -Window $Window
+}
+
 function Update-SoftwareInstalledStatusesAsync {
     param(
         [System.Windows.Window]$Window,
@@ -145,11 +178,7 @@ function Update-SoftwareInstalledStatusesAsync {
     if (-not $softwarePanel -or $softwarePanel.Children.Count -eq 0) { return }
 
     if (-not $script:WingetInstalled) {
-        foreach ($child in $softwarePanel.Children) {
-            if ($child -is [System.Windows.Controls.CheckBox]) {
-                Set-SoftwareRowInstalledStatus -Window $Window -CheckBox $child -State 'Unavailable'
-            }
-        }
+        Update-SoftwarePanelRowStatuses -Window $Window -InstalledList $null -UncheckInstalled ([bool]$UncheckInstalled)
         return
     }
 
@@ -172,36 +201,11 @@ function Update-SoftwareInstalledStatusesAsync {
                 $script:WingetInstalledAppsCache = Get-WingetInstalledApps -TimeOut 20 -NonBlocking
             }
 
-            $panel = $w.FindName('SoftwareSelectionPanel')
-            if ($panel) {
-                foreach ($child in $panel.Children) {
-                    if ($child -isnot [System.Windows.Controls.CheckBox]) { continue }
-                    if ($null -eq $script:WingetInstalledAppsCache) {
-                        Set-SoftwareRowInstalledStatus -Window $w -CheckBox $child -State 'Unavailable'
-                    }
-                    elseif (Test-AppInWingetList -appId ([string]$child.Tag) -InstalledList $script:WingetInstalledAppsCache) {
-                        Set-SoftwareRowInstalledStatus -Window $w -CheckBox $child -State 'Installed'
-                        if ($script:SoftwareUncheckInstalledRequested -and $child.IsChecked) {
-                            $child.IsChecked = $false
-                        }
-                    }
-                    else {
-                        Set-SoftwareRowInstalledStatus -Window $w -CheckBox $child -State 'NotInstalled'
-                    }
-                }
-            }
-            Update-SoftwareSelectionStatus -Window $w
+            Update-SoftwarePanelRowStatuses -Window $w -InstalledList $script:WingetInstalledAppsCache -UncheckInstalled ([bool]$script:SoftwareUncheckInstalledRequested)
         }
         catch {
             Write-Warning "Failed to detect installed software via WinGet: $($_.Exception.Message)"
-            $panel = $w.FindName('SoftwareSelectionPanel')
-            if ($panel) {
-                foreach ($child in $panel.Children) {
-                    if ($child -is [System.Windows.Controls.CheckBox]) {
-                        Set-SoftwareRowInstalledStatus -Window $w -CheckBox $child -State 'Unavailable'
-                    }
-                }
-            }
+            Update-SoftwarePanelRowStatuses -Window $w -InstalledList $null -UncheckInstalled ([bool]$script:SoftwareUncheckInstalledRequested)
         }
         finally {
             $script:IsCheckingSoftware = $false
@@ -245,10 +249,10 @@ function Initialize-MainWindowSoftwareInstall {
         $row = New-Object System.Windows.Controls.Grid
         $row.Style = $Window.Resources['AppTableRowStyle']
         $c0 = New-Object System.Windows.Controls.ColumnDefinition; $c0.Width = [System.Windows.GridLength]::new(170)
-        $c1 = New-Object System.Windows.Controls.ColumnDefinition; $c1.Width = [System.Windows.GridLength]::new(115)
+        $c1 = New-Object System.Windows.Controls.ColumnDefinition; $c1.Width = [System.Windows.GridLength]::new(125)
         $c2 = New-Object System.Windows.Controls.ColumnDefinition; $c2.Width = [System.Windows.GridLength]::new(90)
         $c3 = New-Object System.Windows.Controls.ColumnDefinition; $c3.Width = $Window.Resources['AppTableDescColWidth']
-        $c4 = New-Object System.Windows.Controls.ColumnDefinition; $c4.Width = [System.Windows.GridLength]::new(220)
+        $c4 = New-Object System.Windows.Controls.ColumnDefinition; $c4.Width = [System.Windows.GridLength]::new(210)
         $row.ColumnDefinitions.Add($c0)
         $row.ColumnDefinitions.Add($c1)
         $row.ColumnDefinitions.Add($c2)
@@ -293,6 +297,7 @@ function Initialize-MainWindowSoftwareInstall {
         $row.Children.Add($tbId) | Out-Null
         $checkbox.Content = $row
 
+        Add-Member -InputObject $checkbox -MemberType NoteProperty -Name 'SoftwareEntry' -Value $entry
         Add-Member -InputObject $checkbox -MemberType NoteProperty -Name 'SoftwareName' -Value $displayName
         Add-Member -InputObject $checkbox -MemberType NoteProperty -Name 'SoftwareCategory' -Value $category
         Add-Member -InputObject $checkbox -MemberType NoteProperty -Name 'SoftwareDescription' -Value $description

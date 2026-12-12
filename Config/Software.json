@@ -28,6 +28,22 @@
       "Category": "Developer",
       "Description": "Free source code editor and Notepad replacement",
       "SelectedByDefault": false
+    },
+    {
+      "PackageId": "RustDesk.RustDesk",
+      "DisplayName": "RustDesk",
+      "Category": "Remote Desktop",
+      "Description": "Open-source remote desktop software (GitHub official MSI)",
+      "InstallMethod": "GitHubRelease",
+      "GitHubRepo": "rustdesk/rustdesk",
+      "AssetPrefix": "rustdesk-",
+      "DetectExePaths": [
+        "%ProgramFiles%\\RustDesk\\rustdesk.exe"
+      ],
+      "DetectUninstallNames": [
+        "RustDesk"
+      ],
+      "SelectedByDefault": false
     }
   ]
 }

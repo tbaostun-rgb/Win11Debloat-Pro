@@ -255,14 +255,28 @@ function Set-SelectedServices {
     $validActions = @($Actions | Where-Object { $_ -and $_.ServiceName -and $_.TargetMode })
     if ($validActions.Count -eq 0) { return $true }
 
-    $serviceNames = @($validActions | ForEach-Object { $_.ServiceName })
+    $pendingActions = @()
+    foreach ($action in $validActions) {
+        $info = Get-ServiceCurrentStartupInfo -ServiceName $action.ServiceName
+        if ($info.Exists -and $info.StartupLabel -eq $action.TargetMode) {
+            Write-Host "Service '$($action.ServiceName)' is already set to $($action.TargetMode); skipping." -ForegroundColor DarkGray
+            continue
+        }
+        $pendingActions += $action
+    }
+
+    if ($pendingActions.Count -eq 0) {
+        return $true
+    }
+
+    $serviceNames = @($pendingActions | ForEach-Object { $_.ServiceName })
     $null = Backup-SelectedServices -ServiceNames $serviceNames
 
     $failuresBefore = [int]$script:ServiceChangeFailures
     $index = 0
-    $total = $validActions.Count
+    $total = $pendingActions.Count
 
-    foreach ($action in $validActions) {
+    foreach ($action in $pendingActions) {
         if ($script:CancelRequested) { return $false }
 
         $index++

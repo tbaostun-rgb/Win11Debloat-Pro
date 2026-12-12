@@ -140,6 +140,23 @@ function Update-ProExtensionsSearchFilter {
     }
 }
 
+function Get-ServiceTargetComboIndex {
+    param(
+        [string]$TargetMode,
+        [string]$CurrentStartupLabel
+    )
+
+    if (-not [string]::IsNullOrWhiteSpace($TargetMode) -and $CurrentStartupLabel -eq $TargetMode) {
+        return 0
+    }
+
+    return switch ($TargetMode) {
+        'Manual'   { 1 }
+        'Disabled' { 2 }
+        default    { 0 }
+    }
+}
+
 function Refresh-ServicesCurrentStatesInUi {
     param(
         [System.Windows.Window]$Window
@@ -154,6 +171,7 @@ function Refresh-ServicesCurrentStatesInUi {
         if (-not $combo -or -not $combo.CurrentStateBlock) { continue }
 
         $info = Get-ServiceCurrentStartupInfo -ServiceName ([string]$combo.ServiceName)
+        $combo.CurrentStartupLabel = $info.StartupLabel
         $combo.CurrentStateBlock.Text = Get-LocalizedServiceStartupText -StartupLabel $info.StartupLabel
     }
 }
@@ -309,11 +327,7 @@ function Initialize-MainWindowProExtensions {
             }
 
             if ($savedServiceMap.ContainsKey($svcName)) {
-                $combo.SelectedIndex = switch ($savedServiceMap[$svcName]) {
-                    'Manual'   { 1 }
-                    'Disabled' { 2 }
-                    default    { 0 }
-                }
+                $combo.SelectedIndex = Get-ServiceTargetComboIndex -TargetMode $savedServiceMap[$svcName] -CurrentStartupLabel $info.StartupLabel
             }
             else {
                 $combo.SelectedIndex = 0
@@ -339,6 +353,7 @@ function Initialize-MainWindowProExtensions {
             Add-Member -InputObject $combo -MemberType NoteProperty -Name 'RiskLevel' -Value $risk
             Add-Member -InputObject $combo -MemberType NoteProperty -Name 'RecommendedMode' -Value $recommended
             Add-Member -InputObject $combo -MemberType NoteProperty -Name 'ServiceDescription' -Value $desc
+            Add-Member -InputObject $combo -MemberType NoteProperty -Name 'CurrentStartupLabel' -Value $info.StartupLabel
             Add-Member -InputObject $combo -MemberType NoteProperty -Name 'CurrentStateBlock' -Value $tbCurrent
 
             $combo.Add_SelectionChanged({
@@ -400,11 +415,7 @@ function Initialize-MainWindowProExtensions {
                 foreach ($rowBorder in $panel.Children) {
                     $combo = $rowBorder.Tag
                     if ($combo -is [System.Windows.Controls.ComboBox] -and $combo.IsEnabled -and $combo.RiskLevel -eq 'Safe') {
-                        $combo.SelectedIndex = switch ($combo.RecommendedMode) {
-                            'Manual'   { 1 }
-                            'Disabled' { 2 }
-                            default    { 0 }
-                        }
+                        $combo.SelectedIndex = Get-ServiceTargetComboIndex -TargetMode ([string]$combo.RecommendedMode) -CurrentStartupLabel ([string]$combo.CurrentStartupLabel)
                     }
                 }
             }

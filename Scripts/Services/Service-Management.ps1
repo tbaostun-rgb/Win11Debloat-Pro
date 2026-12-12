@@ -222,9 +222,12 @@ function Set-SingleWindowsServiceStartup {
 
             if ($mode -eq 'Disabled') {
                 try {
-                    $svc = Get-Service -Name $name -ErrorAction SilentlyContinue
-                    if ($svc -and $svc.Status -eq 'Running' -and $svc.CanStop) {
-                        Stop-Service -Name $name -Force -ErrorAction SilentlyContinue
+                    # Also stop per-user instantiated instances (e.g. CloudBackupRestoreSvc_<LUID>)
+                    $svcs = @(Get-Service -Name $name, "${name}_*" -ErrorAction SilentlyContinue)
+                    foreach ($svc in $svcs) {
+                        if ($svc -and $svc.Status -eq 'Running' -and $svc.CanStop) {
+                            Stop-Service -InputObject $svc -Force -ErrorAction SilentlyContinue
+                        }
                     }
                 }
                 catch { }

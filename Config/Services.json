@@ -162,6 +162,15 @@
       "RecommendedMode": "Manual",
       "Description": "Supports Xbox Live multiplayer connectivity.",
       "DescriptionZh": "支持 Xbox Live 多人联机通信。不使用 Xbox 联机功能可改手动或禁用。"
+    },
+    {
+      "ServiceName": "CloudBackupRestoreSvc",
+      "DisplayName": "Cloud Backup and Restore Service",
+      "DisplayNameZh": "云备份和还原服务 (CloudBackupRestoreSvc)",
+      "RiskLevel": "Optional",
+      "RecommendedMode": "Disabled",
+      "Description": "Per-user service that syncs Windows Backup settings and app lists via your Microsoft account.",
+      "DescriptionZh": "按用户实例化的云备份服务，用于通过微软账号同步设置与安装列表；不用 Windows 云备份或已卸载 OneDrive 可安全禁用。"
     }
   ]
 }

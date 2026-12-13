@@ -395,27 +395,15 @@ Describe 'Remove-AppxApp' {
 
     It 'handles <Operation> error <Code> on build <Build> with success <Expected>' -ForEach @(
         @{ Operation = 'Appx'; Code = '0x80070002'; Build = 19045; Expected = $true }
-        @{ Operation = 'Provisioned'; Code = '0x80070002'; Build = 19045; Expected = $true }
         @{ Operation = 'Appx'; Code = '0x80070002'; Build = 22000; Expected = $false }
-        @{ Operation = 'Provisioned'; Code = '0x80070002'; Build = 26100; Expected = $false }
         @{ Operation = 'Appx'; Code = '0x80070005'; Build = 19045; Expected = $false }
-        @{ Operation = 'Provisioned'; Code = '0x80070005'; Build = 19045; Expected = $false }
         @{ Operation = 'Appx'; Code = '0x80070002'; Build = $null; Expected = $false }
     ) {
         $script:WinVersion = $Build
         Mock Invoke-NonBlocking { param($ScriptBlock, $ArgumentList) & $ScriptBlock @ArgumentList }
         Mock Get-AppxPackage { [PSCustomObject]@{ PackageFullName = 'One.App_1.0' } }
-        Mock Get-AppxProvisionedPackage { [PSCustomObject]@{ PackageName = 'One.App_1.0' } }
         Mock Get-AppxPackage {} -ParameterFilter { $ErrorAction -eq 'Stop' }
-        Mock Get-AppxProvisionedPackage {} -ParameterFilter { $ErrorAction -eq 'Stop' }
-        Mock Remove-AppxPackage {}
-        Mock Remove-ProvisionedAppxPackage {}
-        if ($Operation -eq 'Appx') {
-            Mock Remove-AppxPackage { Write-Error "Deployment failed with HRESULT: $Code" }
-        }
-        else {
-            Mock Remove-ProvisionedAppxPackage { Write-Error "Deployment failed with HRESULT: $Code" }
-        }
+        Mock Remove-AppxPackage { Write-Error "Deployment failed with HRESULT: $Code" }
 
         $output = @(Remove-AppxApp -app 'One.App' -targetUser 'AllUsers' 2>&1)
 
@@ -424,6 +412,19 @@ Describe 'Remove-AppxApp' {
         Should -Invoke Write-Host -Times $(if ($Expected) { 1 } else { 0 }) -Exactly -ParameterFilter {
             $Object -eq 'Windows 10 Appx removal reported error 0x80070002 for One.App_1.0, but the removal succeeded.'
         }
+    }
+
+    It 'does not remove provisioned packages even when targetUser is AllUsers' {
+        Mock Invoke-NonBlocking { param($ScriptBlock, $ArgumentList) & $ScriptBlock @ArgumentList }
+        Mock Get-AppxPackage { [PSCustomObject]@{ PackageFullName = 'One.App_1.0' } }
+        Mock Remove-AppxPackage {}
+        Mock Get-AppxProvisionedPackage {}
+        Mock Remove-ProvisionedAppxPackage {}
+
+        Remove-AppxApp -app 'One.App' -targetUser 'AllUsers' | Should -BeTrue
+        Should -Invoke Remove-AppxPackage -Times 1 -Exactly
+        Should -Invoke Get-AppxProvisionedPackage -Times 0 -Exactly
+        Should -Invoke Remove-ProvisionedAppxPackage -Times 0 -Exactly
     }
 
     It 'recognizes a Windows 10 removal HRESULT without relying on English error text' {
@@ -449,30 +450,18 @@ Describe 'Remove-AppxApp' {
         @{ Operation = 'Appx'; Target = 'NamedUser'; State = 'Absent' }
         @{ Operation = 'Appx'; Target = 'NamedUser'; State = 'Present' }
         @{ Operation = 'Appx'; Target = 'NamedUser'; State = 'QueryError' }
-        @{ Operation = 'Provisioned'; Target = 'AllUsers'; State = 'Absent' }
-        @{ Operation = 'Provisioned'; Target = 'AllUsers'; State = 'Present' }
-        @{ Operation = 'Provisioned'; Target = 'AllUsers'; State = 'QueryError' }
     ) {
         $script:WinVersion = 19045
         Mock Invoke-NonBlocking { param($ScriptBlock, $ArgumentList) & $ScriptBlock @ArgumentList }
         Mock Get-AppxPackage {
             if ($Operation -eq 'Appx') { [PSCustomObject]@{ PackageFullName = 'One.App_1.0' } }
         }
-        Mock Get-AppxProvisionedPackage {
-            if ($Operation -eq 'Provisioned') { [PSCustomObject]@{ PackageName = 'One.App_1.0' } }
-        }
         Mock Get-AppxPackage {
             if ($State -eq 'QueryError') { Write-Error 'Verification failed' }
             if ($State -eq 'Present') { [PSCustomObject]@{ PackageFullName = 'One.App_1.0' } }
             [PSCustomObject]@{ PackageFullName = 'One.App_2.0' }
         } -ParameterFilter { $ErrorAction -eq 'Stop' }
-        Mock Get-AppxProvisionedPackage {
-            if ($State -eq 'QueryError') { Write-Error 'Verification failed' }
-            if ($State -eq 'Present') { [PSCustomObject]@{ PackageName = 'One.App_1.0' } }
-            [PSCustomObject]@{ PackageName = 'One.App_2.0' }
-        } -ParameterFilter { $ErrorAction -eq 'Stop' }
         Mock Remove-AppxPackage { Write-Error 'Deployment failed with HRESULT: 0x80070002' }
-        Mock Remove-ProvisionedAppxPackage { Write-Error 'Deployment failed with HRESULT: 0x80070002' }
 
         $targetUser = $Target
         if ($Target -eq 'NamedUser') {
@@ -493,18 +482,11 @@ Describe 'Remove-AppxApp' {
             }
         }
         Should -Invoke Write-Host -Times $(if ($State -eq 'Absent') { 1 } else { 0 }) -Exactly
-        if ($Operation -eq 'Provisioned') {
-            Should -Invoke Get-AppxProvisionedPackage -Times 1 -Exactly -ParameterFilter {
-                $Online -and $ErrorAction -eq 'Stop'
-            }
-        }
-        else {
-            Should -Invoke Get-AppxPackage -Times 1 -Exactly -ParameterFilter {
-                $Name -eq '*One.App*' -and $ErrorAction -eq 'Stop' -and -not $ErrorVariable -and
-                (($Target -eq 'AllUsers' -and $AllUsers -and -not $User) -or
-                 ($Target -eq 'CurrentUser' -and -not $AllUsers -and -not $User) -or
-                 ($Target -eq 'NamedUser' -and -not $AllUsers -and $User -eq $expectedSid))
-            }
+        Should -Invoke Get-AppxPackage -Times 1 -Exactly -ParameterFilter {
+            $Name -eq '*One.App*' -and $ErrorAction -eq 'Stop' -and -not $ErrorVariable -and
+            (($Target -eq 'AllUsers' -and $AllUsers -and -not $User) -or
+             ($Target -eq 'CurrentUser' -and -not $AllUsers -and -not $User) -or
+             ($Target -eq 'NamedUser' -and -not $AllUsers -and $User -eq $expectedSid))
         }
     }
 

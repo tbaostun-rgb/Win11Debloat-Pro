@@ -328,22 +328,25 @@ function Remove-AppxApp {
                 }
             }
 
-            if ($target -eq 'AllUsers') {
-                $provisionedPackages = @(Get-AppxProvisionedPackage -Online -ErrorAction Continue -ErrorVariable +removalErrors | Where-Object { $_.PackageName -like $pattern })
-                foreach ($package in $provisionedPackages) {
-                    try {
-                        $null = Remove-ProvisionedAppxPackage -Online -AllUsers -PackageName $package.PackageName -ErrorAction Stop
-                    }
-                    catch {
-                        if (Test-IgnorableAppxRemovalError $_ -PackageName $package.PackageName -Provisioned) {
-                            $ignoredRemovalMessages.Add("Windows 10 Appx removal reported error 0x80070002 for $($package.PackageName), but the removal succeeded.")
-                        }
-                        else {
-                            Write-Error -ErrorRecord $_ -ErrorAction Continue -ErrorVariable +removalErrors
-                        }
-                    }
-                }
-            }
+            # Safeguard: Provisioned package removal is intentionally disabled so
+            # Windows base image packages stay intact for "Reset This PC -> Local reinstall",
+            # even if AllUsers is passed via CLI arguments or an imported config file.
+            # if ($target -eq 'AllUsers') {
+            #     $provisionedPackages = @(Get-AppxProvisionedPackage -Online -ErrorAction Continue -ErrorVariable +removalErrors | Where-Object { $_.PackageName -like $pattern })
+            #     foreach ($package in $provisionedPackages) {
+            #         try {
+            #             $null = Remove-ProvisionedAppxPackage -Online -AllUsers -PackageName $package.PackageName -ErrorAction Stop
+            #         }
+            #         catch {
+            #             if (Test-IgnorableAppxRemovalError $_ -PackageName $package.PackageName -Provisioned) {
+            #                 $ignoredRemovalMessages.Add("Windows 10 Appx removal reported error 0x80070002 for $($package.PackageName), but the removal succeeded.")
+            #             }
+            #             else {
+            #                 Write-Error -ErrorRecord $_ -ErrorAction Continue -ErrorVariable +removalErrors
+            #             }
+            #         }
+            #     }
+            # }
 
             return [PSCustomObject]@{
                 Success = ($removalErrors.Count -eq 0)

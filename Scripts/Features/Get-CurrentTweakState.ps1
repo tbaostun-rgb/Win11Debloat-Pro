@@ -84,6 +84,9 @@ function Test-FeatureApplied {
         'CleanExplorerFolders' {
             return (Test-ExplorerFoldersCleaned)
         }
+        'SecurityUpdatesOnly' {
+            return (Test-SecurityUpdatesOnlyApplied)
+        }
         'OptimizeVisualEffects' {
             return (Test-OptimizeVisualEffectsApplied)
         }

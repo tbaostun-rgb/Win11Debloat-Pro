@@ -140,6 +140,10 @@ function Invoke-FeatureApply {
             Write-Host "> $applyText..."
             return (Invoke-CleanExplorerFolders)
         }
+        'SecurityUpdatesOnly' {
+            Write-Host "> $applyText..."
+            return (Invoke-SecurityUpdatesOnlyApply)
+        }
     }
     }
     catch {
@@ -227,6 +231,10 @@ function Invoke-FeatureUndo {
             'CleanExplorerFolders' {
                 Write-Host "> $undoText..."
                 return (Restore-ExplorerFolders)
+            }
+            'SecurityUpdatesOnly' {
+                Write-Host "> $undoText..."
+                return (Invoke-SecurityUpdatesOnlyUndo)
             }
         }
     }

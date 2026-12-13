@@ -735,6 +735,13 @@
       "ApplyText": "Cleaning This PC folders and Quick Access media pins",
       "UndoLabel": "Re-pin Pictures/Music/Videos to Quick Access",
       "ApplyUndoText": "Re-pinning Pictures/Music/Videos to Quick Access"
+    },
+    "SecurityUpdatesOnly": {
+      "Label": "Lock Windows release version (Security & quality updates only, delayed 4 days)",
+      "ToolTip": "Locks TargetReleaseVersion to your current Windows version, defers feature updates for 365 days, and delays monthly security/quality updates by 4 days to avoid buggy day-one patches. Effective on Pro/Enterprise/Education editions; best paired with Disable Driver Updates.",
+      "ApplyText": "Configuring Windows Update for security & quality updates only",
+      "UndoLabel": "Remove Windows Update version lock and deferral policies",
+      "ApplyUndoText": "Removing Windows Update version lock and deferral policies"
     }
   },
   "UiGroups": {

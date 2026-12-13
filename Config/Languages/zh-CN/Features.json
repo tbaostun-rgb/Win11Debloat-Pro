@@ -735,6 +735,13 @@
       "ApplyText": "正在清理“此电脑”文件夹及快速访问媒体固定项",
       "UndoLabel": "恢复快速访问的图片/音乐/视频固定项",
       "ApplyUndoText": "正在恢复快速访问的图片/音乐/视频固定项"
+    },
+    "SecurityUpdatesOnly": {
+      "Label": "Windows 更新锁定当前大版本（仅接收延迟 4 天的安全/质量更新）",
+      "ToolTip": "锁定当前 Windows 大版本（禁止自动跨代升级，功能更新推迟 365 天），每月安全与质量更新延迟 4 天推送（避开首日翻车补丁）。仅对专业版/企业版/教育版生效，推荐搭配“阻止立即获取最新更新”和“禁用驱动更新”。",
+      "ApplyText": "正在配置 Windows 更新仅接收安全与质量更新策略",
+      "UndoLabel": "取消 Windows 更新版本锁定与延迟策略",
+      "ApplyUndoText": "正在移除 Windows 更新版本锁定与延迟策略"
     }
   },
   "UiGroups": {

@@ -1287,6 +1287,15 @@
       "RegistryUndoKey": null,
       "MinVersion": 22000,
       "MaxVersion": null
+    },
+    {
+      "FeatureId": "SecurityUpdatesOnly",
+      "Origin": "Pro",
+      "Category": "Windows Update",
+      "RegistryKey": null,
+      "RegistryUndoKey": null,
+      "MinVersion": null,
+      "MaxVersion": null
     }
   ]
 }

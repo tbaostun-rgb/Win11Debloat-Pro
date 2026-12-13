@@ -39,8 +39,8 @@
   "HomeUsernamePlaceholder": "Enter username",
   "HomeDefaultModeBtn": "Default Mode",
   "HomeDefaultModeBtnTooltip": "Quickly select the recommended settings",
-  "HomeCustomSetupBtn": "Custom Mode",
-  "HomeCustomSetupBtnTooltip": "Manually select your preferred settings",
+  "HomeCustomSetupBtn": "Start Optimization",
+  "HomeCustomSetupBtnTooltip": "Select the apps and system tweaks you want step by step",
 
   "AppRemovalTabHeader": "App Removal",
   "AppRemovalTitle": "App Removal",

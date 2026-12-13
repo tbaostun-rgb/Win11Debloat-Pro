@@ -282,7 +282,10 @@
     },
     "HideTabsInAltTab": {
       "Label": "贴靠窗口或按 Alt+Tab 时隐藏应用标签页",
-      "ApplyText": "正在禁用贴靠窗口或按 Alt+Tab 时显示应用标签页"
+      "ToolTip": "勾选后在贴靠窗口或按 Alt+Tab 切换时不再显示 Edge 等应用的标签页；取消勾选可恢复系统默认的显示最近 3 个标签页。",
+      "ApplyText": "正在禁用贴靠窗口或按 Alt+Tab 时显示应用标签页",
+      "UndoLabel": "贴靠窗口或按 Alt+Tab 时恢复显示 3 个应用标签页",
+      "ApplyUndoText": "正在恢复贴靠窗口或按 Alt+Tab 时显示 3 个应用标签页"
     },
     "Show3TabsInAltTab": {
       "Label": "贴靠窗口或按 Alt+Tab 时显示 3 个应用标签页",

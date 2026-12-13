@@ -667,8 +667,9 @@
     {
       "FeatureId": "HideTabsInAltTab",
       "Category": "Multi-tasking",
+      "Priority": 10,
       "RegistryKey": "Hide_Tabs_In_Alt_Tab.reg",
-      "RegistryUndoKey": null,
+      "RegistryUndoKey": "Show_3_Tabs_In_Alt_Tab.reg",
       "MinVersion": 22000,
       "MaxVersion": null
     },

@@ -281,7 +281,10 @@
     },
     "HideTabsInAltTab": {
       "Label": "Hide tabs from apps when snapping or pressing Alt+Tab",
-      "ApplyText": "Disable showing tabs from apps when snapping or pressing Alt+Tab"
+      "ToolTip": "Hides browser/app tabs when snapping windows or pressing Alt+Tab. Unchecking restores the Windows default (3 most recent tabs).",
+      "ApplyText": "Disable showing tabs from apps when snapping or pressing Alt+Tab",
+      "UndoLabel": "Restore showing 3 most recent tabs when snapping or pressing Alt+Tab",
+      "ApplyUndoText": "Restoring showing 3 most recent tabs when snapping or pressing Alt+Tab"
     },
     "Show3TabsInAltTab": {
       "Label": "Show 3 tabs from apps when snapping or pressing Alt+Tab",

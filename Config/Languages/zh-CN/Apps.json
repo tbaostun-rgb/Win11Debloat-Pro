@@ -333,7 +333,7 @@
   },
   "Microsoft.Edge": {
     "FriendlyName": "Edge 浏览器",
-    "Description": "Windows 默认浏览器。警告：移除此应用也会移除 Windows 沙盒中唯一的浏览器，并且可能影响其他应用。"
+    "Description": "【系统核心组件 · 禁止移除】Windows 默认浏览器，移除会影响系统依赖与沙盒浏览器功能。"
   },
   "Microsoft.GamingApp": {
     "FriendlyName": "XBOX",
@@ -413,11 +413,11 @@
   },
   "Microsoft.WindowsStore": {
     "FriendlyName": "Microsoft Store",
-    "Description": "安装和更新 Windows 应用及游戏。警告：移除 Store 可能增加应用安装和恢复的难度"
+    "Description": "【系统核心组件 · 禁止移除】安装和更新 Windows 应用及游戏，移除会导致后续应用安装与系统组件恢复困难。"
   },
   "Microsoft.WindowsTerminal": {
     "FriendlyName": "终端",
-    "Description": "Windows 11 中的默认终端应用（命令提示符、PowerShell、WSL）。警告：如果你从 Windows 终端启动了 Win11Debloat，请勿移除此应用，否则将导致脚本运行失败。"
+    "Description": "【系统核心组件 · 禁止移除】Windows 11 默认终端应用（命令提示符、PowerShell、WSL），禁止在工具内移除。"
   },
   "Microsoft.Xbox.TCUI": {
     "FriendlyName": "Xbox Live (TCUI)",

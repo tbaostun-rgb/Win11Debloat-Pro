@@ -255,6 +255,7 @@ function Invoke-AppPreset {
 
     foreach ($child in $AppsPanel.Children) {
         if ($child -is [System.Windows.Controls.CheckBox]) {
+            if (-not $child.IsEnabled) { continue }
             if ($Exclusive) {
                 $child.IsChecked = (& $MatchFilter $child)
             }
@@ -398,12 +399,8 @@ function Add-AppsToMainWindow {
         $rawAppData = Invoke-AppDetailsFromJsonAsync -OnlyInstalled:$onlyInstalled -InstalledList $ListOfApps
     }
 
-    # Hide core Windows apps (Edge, Microsoft Store, Windows Terminal) from the App Removal UI
-    $hiddenUiAppIds = @('Microsoft.Edge', 'XPFFTQ037JWMHS', 'Microsoft.WindowsStore', 'Microsoft.WindowsTerminal')
-    $appsToAdd = @($rawAppData | Where-Object {
-        $_ -and ($_.AppId -or $_.FriendlyName) -and
-        -not (@($_.AppId) | Where-Object { $hiddenUiAppIds -contains $_ })
-    } | Sort-Object -Property FriendlyName)
+    $appsToAdd = @($rawAppData | Where-Object { $_ -and ($_.AppId -or $_.FriendlyName) } | Sort-Object -Property FriendlyName)
+    $protectedCoreAppIds = @('Microsoft.Edge', 'XPFFTQ037JWMHS', 'Microsoft.WindowsStore', 'Microsoft.WindowsTerminal')
 
     $LoadingAppsIndicator.Visibility = 'Collapsed'
 
@@ -431,6 +428,15 @@ function Add-AppsToMainWindow {
         $checkbox.Tag = $app.AppIdDisplay
         $checkbox.IsChecked = $app.IsChecked
         $checkbox.Style = $Window.Resources['AppsPanelCheckBoxStyle']
+
+        $isProtectedCoreApp = (@($app.AppId) | Where-Object { $protectedCoreAppIds -contains $_ }).Count -gt 0
+        if ($isProtectedCoreApp) {
+            $checkbox.IsChecked = $false
+            $checkbox.IsEnabled = $false
+            $checkbox.Opacity = 0.55
+            $checkbox.ToolTip = $app.Description
+            [System.Windows.Controls.ToolTipService]::SetShowOnDisabled($checkbox, $true)
+        }
 
         # Build table row: Recommendation indicator | Name | Description | App ID
         $row = New-Object System.Windows.Controls.Grid

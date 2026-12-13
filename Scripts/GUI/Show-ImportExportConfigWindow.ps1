@@ -366,6 +366,10 @@ function Set-ImportedApplications {
 
     foreach ($child in $AppsPanel.Children) {
         if ($child -is [System.Windows.Controls.CheckBox]) {
+            if (-not $child.IsEnabled) {
+                $child.IsChecked = $false
+                continue
+            }
             $child.IsChecked = ($AppIds -contains $child.Tag)
         }
     }

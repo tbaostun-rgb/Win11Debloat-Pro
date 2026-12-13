@@ -333,7 +333,7 @@
   },
   "Microsoft.Edge": {
     "FriendlyName": "Microsoft Edge",
-    "Description": "Windows' default browser, WARNING: Removing this app also removes the only browser from Windows Sandbox and could affect other apps"
+    "Description": "[Core System Component - Removal Disabled] Windows' default browser; protected to avoid breaking Windows Sandbox and system dependencies."
   },
   "Microsoft.GamingApp": {
     "FriendlyName": "XBOX",
@@ -413,11 +413,11 @@
   },
   "Microsoft.WindowsStore": {
     "FriendlyName": "Microsoft Store",
-    "Description": "Install and update Windows apps and games. Warning: Removing the Store can make app installation and recovery more difficult"
+    "Description": "[Core System Component - Removal Disabled] Installs and updates Windows apps; protected to keep app installation and recovery intact."
   },
   "Microsoft.WindowsTerminal": {
     "FriendlyName": "Terminal",
-    "Description": "Default terminal app in windows 11 (Command Prompt, PowerShell, WSL), WARNING: Do not remove if you launched Win11Debloat from Windows Terminal, as this will cause the script to fail."
+    "Description": "[Core System Component - Removal Disabled] Default terminal app in Windows 11 (Command Prompt, PowerShell, WSL); protected from removal."
   },
   "Microsoft.Xbox.TCUI": {
     "FriendlyName": "Xbox Live (TCUI)",

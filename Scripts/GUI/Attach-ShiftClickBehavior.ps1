@@ -29,6 +29,11 @@ function Attach-ShiftClickBehavior {
             $e
         )
         
+        if (-not $sender.IsEnabled) {
+            $e.Handled = $true
+            return
+        }
+
         $isShiftPressed = [System.Windows.Input.Keyboard]::IsKeyDown([System.Windows.Input.Key]::LeftShift) -or 
                           [System.Windows.Input.Keyboard]::IsKeyDown([System.Windows.Input.Key]::RightShift)
         
@@ -60,8 +65,9 @@ function Attach-ShiftClickBehavior {
 
                 $shouldDeselect = $sender.IsChecked
 
-                # Set all checkboxes in the range to the appropriate state
+                # Set all enabled checkboxes in the range to the appropriate state
                 for ($i = $startIndex; $i -le $endIndex; $i++) {
+                    if (-not $visibleCheckboxes[$i].IsEnabled) { continue }
                     $visibleCheckboxes[$i].IsChecked = -not $shouldDeselect
                 }
 

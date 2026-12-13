@@ -742,6 +742,13 @@
       "ApplyText": "正在配置 Windows 更新仅接收安全与质量更新策略",
       "UndoLabel": "取消 Windows 更新版本锁定与延迟策略",
       "ApplyUndoText": "正在移除 Windows 更新版本锁定与延迟策略"
+    },
+    "DisableNotificationsAndDnd": {
+      "Label": "彻底关闭通知并关闭“请勿打扰”（隐藏任务栏通知铃铛）",
+      "ToolTip": "关闭 Windows 全局通知总开关，通过策略与缓存清理关闭“请勿打扰”模式防止自动开启，并隐藏任务栏右下角的通知铃铛图标（不影响点击时间弹出日历）。",
+      "ApplyText": "正在关闭通知与“请勿打扰”模式并隐藏任务栏通知图标",
+      "UndoLabel": "恢复 Windows 通知与任务栏通知图标",
+      "ApplyUndoText": "正在恢复 Windows 通知与任务栏通知图标"
     }
   },
   "UiGroups": {

@@ -144,6 +144,10 @@ function Invoke-FeatureApply {
             Write-Host "> $applyText..."
             return (Invoke-SecurityUpdatesOnlyApply)
         }
+        'DisableNotificationsAndDnd' {
+            Write-Host "> $applyText..."
+            return (Invoke-DisableNotificationsAndDndApply)
+        }
     }
     }
     catch {
@@ -235,6 +239,10 @@ function Invoke-FeatureUndo {
             'SecurityUpdatesOnly' {
                 Write-Host "> $undoText..."
                 return (Invoke-SecurityUpdatesOnlyUndo)
+            }
+            'DisableNotificationsAndDnd' {
+                Write-Host "> $undoText..."
+                return (Invoke-DisableNotificationsAndDndUndo)
             }
         }
     }

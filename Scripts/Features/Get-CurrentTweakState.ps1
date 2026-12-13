@@ -90,6 +90,9 @@ function Test-FeatureApplied {
         'OptimizeVisualEffects' {
             return (Test-OptimizeVisualEffectsApplied)
         }
+        'DisableNotificationsAndDnd' {
+            return (Test-NotificationsAndDndDisabled)
+        }
     }
 
     if (-not $feature.RegistryKey) { return $false }

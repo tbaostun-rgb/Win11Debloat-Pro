@@ -742,6 +742,13 @@
       "ApplyText": "Configuring Windows Update for security & quality updates only",
       "UndoLabel": "Remove Windows Update version lock and deferral policies",
       "ApplyUndoText": "Removing Windows Update version lock and deferral policies"
+    },
+    "DisableNotificationsAndDnd": {
+      "Label": "Disable notifications & turn off Do Not Disturb (hide bell icon)",
+      "ToolTip": "Disables global toast notifications, turns off Do Not Disturb via policy and CloudStore reset so it cannot auto-enable, and hides the taskbar notification bell icon while keeping the clock/calendar flyout working.",
+      "ApplyText": "Disabling notifications, turning off Do Not Disturb, and hiding taskbar bell icon",
+      "UndoLabel": "Restore Windows notifications and taskbar bell icon",
+      "ApplyUndoText": "Restoring Windows notifications and taskbar bell icon"
     }
   },
   "UiGroups": {

@@ -118,7 +118,8 @@ param (
     [switch]$OptimizeVisualEffects,
     [switch]$CreateAdminPowerShellShortcut,
     [switch]$CleanExplorerFolders,
-    [switch]$SecurityUpdatesOnly
+    [switch]$SecurityUpdatesOnly,
+    [switch]$DisableNotificationsAndDnd
 )
 
 # Check if current PowerShell environment is limited by security policies

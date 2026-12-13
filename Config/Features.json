@@ -1296,6 +1296,15 @@
       "RegistryUndoKey": null,
       "MinVersion": null,
       "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableNotificationsAndDnd",
+      "Origin": "Pro",
+      "Category": "System",
+      "RegistryKey": null,
+      "RegistryUndoKey": null,
+      "MinVersion": null,
+      "MaxVersion": null
     }
   ]
 }

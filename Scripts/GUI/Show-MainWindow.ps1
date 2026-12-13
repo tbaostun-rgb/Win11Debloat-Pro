@@ -183,6 +183,7 @@ function Show-MainWindow {
     $importConfigBtn.Add_Click({
         try {
             Import-Configuration -Owner $window -UsesDarkMode (Get-AppUsesDarkMode) -AppsPanel $appsPanel -UiControlMappings $script:UiControlMappings -UserSelectionCombo $userSelectionCombo -OtherUsernameTextBox $otherUsernameTextBox -OnAppsImported { Update-AppSelectionStatus -AppsPanel $appsPanel -AppSelectionStatus $appSelectionStatus -AppRemovalScopeCombo $appRemovalScopeCombo -AppRemovalScopeSection $appRemovalScopeSection -AppRemovalScopeDescription $appRemovalScopeDescription -UserSelectionCombo $userSelectionCombo; Update-AppPresetStates -AppsPanel $appsPanel } -OnImportCompleted {
+                & $enforceCurrentUserOnlyMode
                 $tabControl.SelectedIndex = $tabControl.Items.Count - 1
                 Update-NavigationButtons -Window $window -TabControl $tabControl
                 $window.Dispatcher.BeginInvoke([System.Windows.Threading.DispatcherPriority]::Loaded, [action]{
@@ -587,7 +588,7 @@ function Show-MainWindow {
                 $usernameValidationMessage.Text = ""
                 $appRemovalScopeCurrentUser.Visibility = 'Visible'
                 $appRemovalScopeTargetUser.Visibility = 'Collapsed'
-                $appRemovalScopeCombo.SelectedIndex = 0
+                $appRemovalScopeCombo.SelectedIndex = 1
                 if ($ShowCurrentlyAppliedTweaksCheckBox -and $ShowCurrentlyAppliedTweaksCheckBox.IsChecked -ne $true) {
                     $ShowCurrentlyAppliedTweaksCheckBox.IsChecked = $true
                 }
@@ -636,18 +637,28 @@ function Show-MainWindow {
         Test-OtherUsername -Window $window -UserSelectionCombo $userSelectionCombo -OtherUsernameTextBox $otherUsernameTextBox -UsernameValidationMessage $usernameValidationMessage -AppRemovalScopeCombo $appRemovalScopeCombo | Out-Null
     })
 
+    # ---- Enforce CurrentUser-only mode and hide user/scope selectors ----
+    $enforceCurrentUserOnlyMode = {
+        foreach ($sectionName in @('HomeUserSelectionSection', 'UserSelectionSection', 'AppRemovalScopeSection')) {
+            $sec = $window.FindName($sectionName)
+            if ($sec) { $sec.Visibility = 'Collapsed' }
+        }
+        $otherUserPanel.Visibility = 'Collapsed'
+        $usernameValidationMessage.Text = ""
+        if ($userSelectionCombo) {
+            $userSelectionCombo.SelectedIndex = 0
+            $userSelectionCombo.IsEnabled = $false
+        }
+        if ($appRemovalScopeCombo -and $appRemovalScopeCombo.Items.Count -gt 1) {
+            $appRemovalScopeCombo.SelectedIndex = 1
+            $appRemovalScopeCombo.IsEnabled = $false
+        }
+        [void]$script:Params.Remove('User')
+        [void]$script:Params.Remove('Sysprep')
+    }
+
     # ---- Validate target user helper ----
     $ensureValidTargetUserOrWarn = {
-        if (-not (Test-OtherUsername -Window $window -UserSelectionCombo $userSelectionCombo -OtherUsernameTextBox $otherUsernameTextBox -UsernameValidationMessage $usernameValidationMessage -AppRemovalScopeCombo $appRemovalScopeCombo)) {
-            $validationMessage = if (-not [string]::IsNullOrWhiteSpace($usernameValidationMessage.Text)) {
-                $usernameValidationMessage.Text
-            }
-            else {
-                Get-Translation -Key 'InvalidUsernameFallbackMessage'
-            }
-            Show-MessageBox -Message $validationMessage -Title (Get-Translation -Key 'InvalidUsernameTitle') -Button 'OK' -Icon 'Warning' | Out-Null
-            return $false
-        }
         return $true
     }
 
@@ -714,15 +725,9 @@ function Show-MainWindow {
         if ($selectedApps.Count -gt 0) {
             if (-not (Confirm-UnsafeAppRemoval -SelectedApps $selectedApps -Owner $window)) { return }
 
-            $scopeTarget = Get-AppRemovalScopeTarget -AppRemovalScopeCombo $appRemovalScopeCombo -OtherUsernameTextBox $otherUsernameTextBox
-            if ([string]::IsNullOrWhiteSpace($scopeTarget)) {
-                Write-Warning 'App removal was cancelled because the selected removal scope is invalid.'
-                return
-            }
-
             Add-Parameter 'RemoveApps'
             Add-Parameter 'Apps' ($selectedApps -join ',')
-            Add-Parameter 'AppRemovalTarget' $scopeTarget
+            Add-Parameter 'AppRemovalTarget' 'CurrentUser'
         }
 
         # Service Optimization - collect selected changes
@@ -765,17 +770,9 @@ function Show-MainWindow {
             Add-Parameter 'SkipRegistryBackup'
         }
 
-        switch ($userSelectionCombo.SelectedIndex) {
-            0 { Write-Host "Selected user mode: current user ($(Get-UserName))" }
-            1 {
-                Write-Host "Selected user mode: $($otherUsernameTextBox.Text.Trim())"
-                Add-Parameter User ($otherUsernameTextBox.Text.Trim())
-            }
-            2 {
-                Write-Host "Selected user mode: default user profile (Sysprep)"
-                Add-Parameter Sysprep
-            }
-        }
+        [void]$script:Params.Remove('User')
+        [void]$script:Params.Remove('Sysprep')
+        Write-Host "Selected user mode: current user ($(Get-UserName))"
 
         Save-Settings
 
@@ -830,17 +827,7 @@ function Show-MainWindow {
                 }
             }
 
-            # When running as SYSTEM, the "Current User" option is not meaningful.
-            # Hide it from the dropdown and default to "Other User".
-            $isSystem = ([Security.Principal.WindowsIdentity]::GetCurrent().User.Value -eq 'S-1-5-18')
-            if ($isSystem -and $userSelectionCombo.Items.Count -gt 0) {
-                $currentUserItem = $userSelectionCombo.Items[0]
-                if ($currentUserItem -is [System.Windows.Controls.ComboBoxItem]) {
-                    $currentUserItem.Visibility = 'Collapsed'
-                    $currentUserItem.IsEnabled = $false
-                }
-                $userSelectionCombo.SelectedIndex = 1
-            }
+            & $enforceCurrentUserOnlyMode
 
             $restartExplorerCheckBox = $window.FindName('RestartExplorerCheckBox')
             if ($restartExplorerCheckBox -and $script:Params.ContainsKey('SkipExplorerRestart')) {
@@ -852,17 +839,6 @@ function Show-MainWindow {
             if ($registryBackupCheckBox -and $script:Params.ContainsKey('SkipRegistryBackup')) {
                 $registryBackupCheckBox.IsChecked = $false
                 $registryBackupCheckBox.IsEnabled = $false
-            }
-
-            if ($script:Params.ContainsKey("Sysprep")) {
-                $userSelectionCombo.SelectedIndex = 2
-                $userSelectionCombo.IsEnabled = $false
-            }
-            elseif ($script:Params.ContainsKey("User")) {
-                $userSelectionCombo.SelectedIndex = 1
-                $userSelectionCombo.IsEnabled = $false
-                $otherUsernameTextBox.Text = $script:Params.Item("User")
-                $otherUsernameTextBox.IsEnabled = $false
             }
 
             Update-UserSelectionDescription -Window $window -UserSelectionCombo $userSelectionCombo -OtherUsernameTextBox $otherUsernameTextBox -UserSelectionDescription $userSelectionDescription

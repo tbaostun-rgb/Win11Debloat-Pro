@@ -4,7 +4,7 @@ BeforeAll {
 
 Describe 'Get-TargetUserForAppRemoval' {
     It '<Case>' -ForEach @(
-        @{ Case = 'defaults to all users'; Params = @{}; Expected = 'AllUsers' }
+        @{ Case = 'defaults to current user'; Params = @{}; Expected = 'CurrentUser' }
         @{ Case = 'returns an explicit target unchanged'; Params = @{ AppRemovalTarget = 'Alice' }; Expected = 'Alice' }
     ) {
         $script:Params = $Params

@@ -170,16 +170,12 @@ function Update-AppSelectionStatus {
     $AppSelectionStatus.Text = Get-Translation -Key 'AppSelectionStatusSelected' -Count $selectedCount -FormatArgs @($selectedCount)
 
     if ($AppRemovalScopeCombo -and $AppRemovalScopeSection -and $AppRemovalScopeDescription) {
-        if ($selectedCount -gt 0) {
-            $AppRemovalScopeSection.Visibility = 'Visible'
-            if ($UserSelectionCombo.SelectedIndex -ne 2) {
-                $AppRemovalScopeCombo.IsEnabled = $true
-            }
-            Update-AppRemovalScopeDescription -AppRemovalScopeCombo $AppRemovalScopeCombo -AppRemovalScopeDescription $AppRemovalScopeDescription
+        # Locked to CurrentUser only and hidden from the UI
+        $AppRemovalScopeSection.Visibility = 'Collapsed'
+        if ($AppRemovalScopeCombo.Items.Count -gt 1) {
+            $AppRemovalScopeCombo.SelectedIndex = 1
         }
-        else {
-            $AppRemovalScopeSection.Visibility = 'Collapsed'
-        }
+        Update-AppRemovalScopeDescription -AppRemovalScopeCombo $AppRemovalScopeCombo -AppRemovalScopeDescription $AppRemovalScopeDescription
     }
 }
 

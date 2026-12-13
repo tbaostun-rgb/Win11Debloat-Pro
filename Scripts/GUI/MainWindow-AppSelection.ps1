@@ -398,7 +398,12 @@ function Add-AppsToMainWindow {
         $rawAppData = Invoke-AppDetailsFromJsonAsync -OnlyInstalled:$onlyInstalled -InstalledList $ListOfApps
     }
 
-    $appsToAdd = @($rawAppData | Where-Object { $_ -and ($_.AppId -or $_.FriendlyName) } | Sort-Object -Property FriendlyName)
+    # Hide core Windows apps (Edge, Microsoft Store, Windows Terminal) from the App Removal UI
+    $hiddenUiAppIds = @('Microsoft.Edge', 'XPFFTQ037JWMHS', 'Microsoft.WindowsStore', 'Microsoft.WindowsTerminal')
+    $appsToAdd = @($rawAppData | Where-Object {
+        $_ -and ($_.AppId -or $_.FriendlyName) -and
+        -not (@($_.AppId) | Where-Object { $hiddenUiAppIds -contains $_ })
+    } | Sort-Object -Property FriendlyName)
 
     $LoadingAppsIndicator.Visibility = 'Collapsed'
 

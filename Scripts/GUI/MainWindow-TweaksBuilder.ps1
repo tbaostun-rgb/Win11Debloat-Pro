@@ -345,7 +345,7 @@ function New-DynamicTweakControls {
     }
 
     # Hide upstream UI items that are superseded by Pro tweaks, blocked by UCPD, or unwanted in GUI
-    $hiddenUiFeatureIds = @('DisableAnimations', 'EnableDarkMode', 'AddFoldersToThisPC', 'DisableNotifications', 'DisableChromeAI', 'ClearStartAllUsers')
+    $hiddenUiFeatureIds = @('DisableAnimations', 'EnableDarkMode', 'AddFoldersToThisPC', 'DisableNotifications', 'DisableChromeAI', 'ClearStartAllUsers', 'StartAllAppsCategory', 'StartAllAppsGrid', 'StartAllAppsList')
     $hiddenUiGroupIds   = @('SearchIcon', 'CombineButtons', 'CombineMMButtons', 'DriveLetterPosition', 'MultiMon')
 
     # Determine categories present (from lists and features)

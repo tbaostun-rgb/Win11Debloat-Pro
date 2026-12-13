@@ -412,6 +412,7 @@
     {
       "FeatureId": "HideDesktopSpotlightIcon",
       "Category": "Appearance",
+      "Priority": 4,
       "RegistryKey": "Hide_Desktop_Spotlight_Icon.reg",
       "RegistryUndoKey": "Show_Desktop_Spotlight_Icon.reg",
       "MinVersion": null,

@@ -131,7 +131,8 @@
       "ApplyUndoText": "正在启用 Game Bar 集成"
     },
     "ClearStart": {
-      "Label": "仅取消当前用户开始菜单中所有应用的固定",
+      "Label": "取消开始菜单中的应用固定",
+      "ToolTip": "快速取消开始菜单中所有应用的固定，不会卸载应用。",
       "ApplyText": "正在取消开始菜单中所有应用的固定"
     },
     "ClearStartAllUsers": {

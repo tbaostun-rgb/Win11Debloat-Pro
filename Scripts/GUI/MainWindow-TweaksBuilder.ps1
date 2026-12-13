@@ -345,7 +345,7 @@ function New-DynamicTweakControls {
     }
 
     # Hide upstream UI items that are superseded by Pro tweaks, blocked by UCPD, or unwanted in GUI
-    $hiddenUiFeatureIds = @('DisableAnimations', 'EnableDarkMode', 'AddFoldersToThisPC', 'DisableNotifications', 'DisableChromeAI')
+    $hiddenUiFeatureIds = @('DisableAnimations', 'EnableDarkMode', 'AddFoldersToThisPC', 'DisableNotifications', 'DisableChromeAI', 'ClearStartAllUsers')
     $hiddenUiGroupIds   = @('SearchIcon', 'CombineButtons', 'CombineMMButtons', 'DriveLetterPosition')
 
     # Determine categories present (from lists and features)
@@ -433,6 +433,10 @@ function New-DynamicTweakControls {
                 $filteredValues = @($group.Values | Where-Object {
                     $allCompatible = $true
                     foreach ($fid in $_.FeatureIds) {
+                        if ($hiddenUiFeatureIds -contains $fid) {
+                            $allCompatible = $false
+                            break
+                        }
                         if ($featureMap.ContainsKey($fid)) {
                             $f = $featureMap[$fid]
                             if (-not (Test-FeatureSupportedOnBuild -Feature $f -Build $WinVersion)) {

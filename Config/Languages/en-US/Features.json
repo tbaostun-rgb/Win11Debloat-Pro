@@ -769,7 +769,7 @@
     },
     "DisableFirefoxBloat": {
       "Label": "Debloat Firefox telemetry/Pocket/promos & set Google search",
-      "ToolTip": "Disables Firefox telemetry/studies, Pocket, New Tab shortcuts/sponsored content, Add-ons Manager recommendations, welcome tabs, and search/trending/recent suggestions via official Mozilla policies; enables HTTPS-Only Mode by default (without upgrading local IPs), disables Firefox Relay & breach alerts by default, limits address bar autocomplete to bookmarks & history, sets Simplified Chinese (zh-CN) UI and Google-only search while keeping password saving intact.",
+      "ToolTip": "Disables Firefox telemetry/studies, Pocket, New Tab shortcuts/sponsored content, Add-ons Manager recommendations, default browser startup check, welcome tabs, and search/trending/recent suggestions via official Mozilla policies; enables HTTPS-Only Mode by default (without upgrading local IPs), disables Firefox Relay & breach alerts by default, limits address bar autocomplete to bookmarks & history, sets Simplified Chinese (zh-CN) UI and Google-only search while keeping password saving intact.",
       "ApplyText": "Debloating Firefox and setting Google as default search engine",
       "UndoLabel": "Restore default Firefox search, telemetry, and New Tab policies",
       "ApplyUndoText": "Restoring default Firefox policies"

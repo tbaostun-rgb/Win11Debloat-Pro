@@ -20,3 +20,6 @@ Windows Registry Editor Version 5.00
 "UrlbarInterventions"=-
 "SkipOnboarding"=-
 "MoreFromMozilla"=-
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Mozilla\Firefox\SearchEngines]
+"Default"=-

@@ -20,3 +20,6 @@ Windows Registry Editor Version 5.00
 "UrlbarInterventions"=dword:00000000
 "SkipOnboarding"=dword:00000001
 "MoreFromMozilla"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Mozilla\Firefox\SearchEngines]
+"Default"="Google"

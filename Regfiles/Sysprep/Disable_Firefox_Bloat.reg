@@ -6,6 +6,7 @@ Windows Registry Editor Version 5.00
 "DisablePocket"=dword:00000001
 "OverrideFirstRunPage"=""
 "OverridePostUpdatePage"=""
+"RequestedLocales"="zh-CN"
 
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Mozilla\Firefox\FirefoxHome]
 "Pocket"=dword:00000000

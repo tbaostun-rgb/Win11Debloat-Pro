@@ -111,17 +111,22 @@ $script:DirectSignedInstallerFallbacks = @{
 function Invoke-WingetInstallAttempt {
     param(
         [Parameter(Mandatory)][string]$PackageId,
-        [int]$TimeoutSeconds = 300
+        [int]$TimeoutSeconds = 300,
+        [string]$Locale = $null
     )
 
     $result = Invoke-NonBlocking -ScriptBlock {
-        param($id)
-        $output = @(& winget install --id $id -e --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity 2>&1)
+        param($id, $targetLocale)
+        $wingetArgs = @('install', '--id', $id, '-e', '--source', 'winget', '--silent', '--accept-package-agreements', '--accept-source-agreements', '--disable-interactivity')
+        if (-not [string]::IsNullOrWhiteSpace($targetLocale)) {
+            $wingetArgs += @('--locale', $targetLocale)
+        }
+        $output = @(& winget @wingetArgs 2>&1)
         return [PSCustomObject]@{
             ExitCode = $LASTEXITCODE
             Output   = $output
         }
-    } -ArgumentList $PackageId -TimeoutSeconds $TimeoutSeconds
+    } -ArgumentList $PackageId, $Locale -TimeoutSeconds $TimeoutSeconds
 
     $exitCode = if ($result) { $result.ExitCode } else { $null }
     $outputLines = if ($result -and $result.Output) {
@@ -361,7 +366,9 @@ function Install-WingetPackage {
         [int]$TimeoutSeconds = 300
     )
 
+    $entry = Get-SoftwareEntryById -PackageId $PackageId
     $displayName = Get-SoftwareDisplayName -PackageId $PackageId
+    $locale = if ($entry -and -not [string]::IsNullOrWhiteSpace([string]$entry.WingetLocale)) { [string]$entry.WingetLocale } else { $null }
 
     if ($script:Params -and $script:Params.ContainsKey('WhatIf')) {
         Write-Host "[WhatIf] Install software via WinGet: $displayName ($PackageId)" -ForegroundColor Cyan
@@ -371,7 +378,7 @@ function Install-WingetPackage {
     Write-Host "Installing $displayName ($PackageId)..."
 
     try {
-        $attempt = Invoke-WingetInstallAttempt -PackageId $PackageId -TimeoutSeconds $TimeoutSeconds
+        $attempt = Invoke-WingetInstallAttempt -PackageId $PackageId -TimeoutSeconds $TimeoutSeconds -Locale $locale
         $outcome = Get-WingetInstallAttemptOutcome -Attempt $attempt
 
         if ($outcome -eq 'HashMismatch') {
@@ -380,7 +387,7 @@ function Install-WingetPackage {
                 & winget source update --name winget --disable-interactivity 2>&1 | Out-Null
             } -TimeoutSeconds 60
 
-            $attempt = Invoke-WingetInstallAttempt -PackageId $PackageId -TimeoutSeconds $TimeoutSeconds
+            $attempt = Invoke-WingetInstallAttempt -PackageId $PackageId -TimeoutSeconds $TimeoutSeconds -Locale $locale
             $outcome = Get-WingetInstallAttemptOutcome -Attempt $attempt
         }
 

@@ -9,11 +9,10 @@
       "SelectedByDefault": false
     },
     {
-      "PackageId": "Mozilla.Firefox",
+      "PackageId": "Mozilla.Firefox.zh-CN",
       "DisplayName": "Mozilla Firefox",
       "Category": "Browsers",
       "Description": "Open-source web browser by Mozilla",
-      "WingetLocale": "zh-CN",
       "DetectExePaths": [
         "%ProgramFiles%\\Mozilla Firefox\\firefox.exe"
       ],

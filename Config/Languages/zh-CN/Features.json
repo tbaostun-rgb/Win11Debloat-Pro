@@ -770,7 +770,7 @@
     },
     "DisableFirefoxBloat": {
       "Label": "精简 Firefox 遥测、Pocket 与推广弹窗，并默认 Google 搜索",
-      "ToolTip": "通过官方策略禁用 Firefox 遥测与研究、Pocket 推荐、新标签页快捷方式与赞助广告、扩展管理器推荐、启动默认浏览器检查、翻新提示栏、首次/更新欢迎弹窗及搜索/热搜/近期建议；默认关闭 Firefox Relay 马甲邮箱与密码外泄提醒，默认开启 HTTPS-Only 模式（不升级本地 IP），地址栏仅默认保留书签与浏览历史建议；将界面设为简体中文（zh-CN）、默认及快捷搜索精简为 Google，同时保留密码保存与表单历史。",
+      "ToolTip": "通过官方策略禁用 Firefox 遥测与研究、AI 控制功能、Firefox 实验室、Pocket 推荐、新标签页快捷方式与赞助广告、扩展管理器推荐、使用协议与首次/更新欢迎弹窗、翻新提示栏、启动默认浏览器检查及搜索/热搜/近期建议；默认关闭 Firefox Relay 马甲邮箱与密码外泄提醒，默认开启 HTTPS-Only 模式（不升级本地 IP），地址栏仅默认保留书签与浏览历史建议；将界面设为简体中文（zh-CN）、默认及快捷搜索精简为 Google，同时保留密码保存与表单历史。",
       "ApplyText": "正在精简 Firefox 并设置默认搜索引擎为 Google",
       "UndoLabel": "恢复 Firefox 默认遥测、搜索与主页推荐策略",
       "ApplyUndoText": "正在恢复 Firefox 默认策略"

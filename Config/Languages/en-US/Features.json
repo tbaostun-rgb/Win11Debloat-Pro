@@ -766,6 +766,13 @@
       "ApplyText": "Disabling File Explorer automatic folder type discovery",
       "UndoLabel": "Restore File Explorer automatic folder type discovery",
       "ApplyUndoText": "Restoring File Explorer automatic folder type discovery"
+    },
+    "DisableFirefoxBloat": {
+      "Label": "Debloat Firefox telemetry, Pocket, and promo prompts",
+      "ToolTip": "Disables Firefox telemetry/studies, Pocket, sponsored New Tab content, and first-run/post-update welcome tabs via official Mozilla policies while keeping passwords, form history, and web compatibility intact.",
+      "ApplyText": "Disabling Firefox telemetry, Pocket, and promotional prompts",
+      "UndoLabel": "Restore default Firefox telemetry and New Tab policies",
+      "ApplyUndoText": "Restoring default Firefox policies"
     }
   },
   "UiGroups": {

@@ -767,6 +767,13 @@
       "ApplyText": "正在禁用资源管理器文件夹自动类型嗅探",
       "UndoLabel": "恢复资源管理器文件夹自动类型嗅探",
       "ApplyUndoText": "正在恢复资源管理器文件夹自动类型嗅探"
+    },
+    "DisableFirefoxBloat": {
+      "Label": "精简 Firefox 遥测、Pocket 与推广弹窗（不影响办公使用）",
+      "ToolTip": "通过官方策略禁用 Firefox 遥测与研究、Pocket 推荐、新标签页赞助广告及首次/更新后欢迎弹窗，同时保留密码保存、表单历史与正常网页功能。",
+      "ApplyText": "正在禁用 Firefox 中的遥测、Pocket 与推广弹窗",
+      "UndoLabel": "恢复 Firefox 默认遥测与主页推荐策略",
+      "ApplyUndoText": "正在恢复 Firefox 默认策略"
     }
   },
   "UiGroups": {

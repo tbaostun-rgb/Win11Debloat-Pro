@@ -1325,6 +1325,15 @@
       "RegistryUndoKey": "Enable_Explorer_Folder_AutoDiscovery.reg",
       "MinVersion": null,
       "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableFirefoxBloat",
+      "Origin": "Pro",
+      "Category": "Privacy & Suggested Content",
+      "RegistryKey": "Disable_Firefox_Bloat.reg",
+      "RegistryUndoKey": "Enable_Firefox_Bloat.reg",
+      "MinVersion": null,
+      "MaxVersion": null
     }
   ]
 }

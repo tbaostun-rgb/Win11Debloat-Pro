@@ -121,7 +121,8 @@ param (
     [switch]$SecurityUpdatesOnly,
     [switch]$DisableNotificationsAndDnd,
     [switch]$Disable26H2AIAndOnboarding,
-    [switch]$DisableFolderAutoDiscovery
+    [switch]$DisableFolderAutoDiscovery,
+    [switch]$DisableFirefoxBloat
 )
 
 # Check if current PowerShell environment is limited by security policies

@@ -119,7 +119,8 @@ param (
     [switch]$SecurityUpdatesOnly,
     [switch]$DisableNotificationsAndDnd,
     [switch]$Disable26H2AIAndOnboarding,
-    [switch]$DisableFolderAutoDiscovery
+    [switch]$DisableFolderAutoDiscovery,
+    [switch]$DisableFirefoxBloat
 )
 
 # Win11Debloat depends on Windows PowerShell 5.1 cmdlets (the Appx module's Get-AppxPackage /

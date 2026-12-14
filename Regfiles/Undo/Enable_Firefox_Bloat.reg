@@ -1,0 +1,22 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Mozilla\Firefox]
+"DisableTelemetry"=-
+"DisableFirefoxStudies"=-
+"DisablePocket"=-
+"OverrideFirstRunPage"=-
+"OverridePostUpdatePage"=-
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Mozilla\Firefox\FirefoxHome]
+"Pocket"=-
+"SponsoredPocket"=-
+"SponsoredTopSites"=-
+"Highlights"=-
+"Snippets"=-
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Mozilla\Firefox\UserMessaging]
+"ExtensionRecommendations"=-
+"FeatureRecommendations"=-
+"UrlbarInterventions"=-
+"SkipOnboarding"=-
+"MoreFromMozilla"=-

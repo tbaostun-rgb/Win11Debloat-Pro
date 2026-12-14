@@ -9,6 +9,19 @@
       "SelectedByDefault": false
     },
     {
+      "PackageId": "Mozilla.Firefox",
+      "DisplayName": "Mozilla Firefox",
+      "Category": "Browsers",
+      "Description": "Open-source web browser by Mozilla",
+      "DetectExePaths": [
+        "%ProgramFiles%\\Mozilla Firefox\\firefox.exe"
+      ],
+      "DetectUninstallNames": [
+        "Mozilla Firefox"
+      ],
+      "SelectedByDefault": false
+    },
+    {
       "PackageId": "7zip.7zip",
       "DisplayName": "7-Zip",
       "Category": "Compression",

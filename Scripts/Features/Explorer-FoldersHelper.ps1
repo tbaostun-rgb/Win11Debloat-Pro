@@ -20,6 +20,8 @@ $script:ThisPcNameSpaceRoots = @(
 )
 
 $script:QuickAccessNamespaceShellPath = 'shell:::{679f85cb-0220-4080-b29b-5540cc05aab6}'
+$script:ExplorerPrivacyRegPath = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer'
+$script:ExplorerPrivacyValueNames = @('ShowRecent', 'ShowFrequent', 'ShowCloudFilesInQuickAccess')
 
 function Get-MediaQuickAccessFolderPaths {
     $paths = @(
@@ -80,12 +82,21 @@ function Test-ExplorerFoldersCleaned {
         }
     }
 
+    $privacyProps = Get-ItemProperty -LiteralPath $script:ExplorerPrivacyRegPath -ErrorAction SilentlyContinue
+    if (-not $privacyProps) { return $false }
+    foreach ($name in $script:ExplorerPrivacyValueNames) {
+        $prop = $privacyProps.PSObject.Properties[$name]
+        if (-not $prop -or $prop.Value -ne 0) {
+            return $false
+        }
+    }
+
     return $true
 }
 
 function Invoke-CleanExplorerFolders {
     if ($script:Params -and $script:Params.ContainsKey('WhatIf')) {
-        Write-Host "[WhatIf] Remove This PC user folder NameSpace entries and unpin Pictures/Music/Videos from Quick Access" -ForegroundColor Cyan
+        Write-Host "[WhatIf] Remove This PC user folder NameSpace entries, unpin Pictures/Music/Videos, and disable Explorer recent/frequent/Office.com privacy history" -ForegroundColor Cyan
         return $true
     }
 
@@ -125,13 +136,39 @@ function Invoke-CleanExplorerFolders {
         }
     }
 
+    try {
+        if (-not (Test-Path -LiteralPath $script:ExplorerPrivacyRegPath)) {
+            New-Item -Path $script:ExplorerPrivacyRegPath -Force -ErrorAction Stop | Out-Null
+        }
+        foreach ($name in $script:ExplorerPrivacyValueNames) {
+            Set-ItemProperty -LiteralPath $script:ExplorerPrivacyRegPath -Name $name -Value 0 -Type DWord -Force -ErrorAction Stop
+        }
+    }
+    catch {
+        Write-Warning "Failed to configure Explorer privacy settings: $($_.Exception.Message)"
+        return $false
+    }
+
     return $true
 }
 
 function Restore-ExplorerFolders {
     if ($script:Params -and $script:Params.ContainsKey('WhatIf')) {
-        Write-Host "[WhatIf] Re-pin Pictures/Music/Videos to Quick Access" -ForegroundColor Cyan
+        Write-Host "[WhatIf] Re-pin Pictures/Music/Videos to Quick Access and restore Explorer privacy history toggles" -ForegroundColor Cyan
         return $true
+    }
+
+    try {
+        if (-not (Test-Path -LiteralPath $script:ExplorerPrivacyRegPath)) {
+            New-Item -Path $script:ExplorerPrivacyRegPath -Force -ErrorAction Stop | Out-Null
+        }
+        foreach ($name in $script:ExplorerPrivacyValueNames) {
+            Set-ItemProperty -LiteralPath $script:ExplorerPrivacyRegPath -Name $name -Value 1 -Type DWord -Force -ErrorAction Stop
+        }
+    }
+    catch {
+        Write-Warning "Failed to restore Explorer privacy settings: $($_.Exception.Message)"
+        return $false
     }
 
     if (Test-InteractiveQuickAccessAvailable) {

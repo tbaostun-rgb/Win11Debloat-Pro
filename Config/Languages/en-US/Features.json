@@ -733,11 +733,11 @@
       "ApplyUndoText": "Removing Admin PowerShell desktop shortcut and scheduled task"
     },
     "CleanExplorerFolders": {
-      "Label": "Hide This PC user folders & unpin Pictures/Music/Videos from Quick Access",
-      "ToolTip": "Removes redundant user folder namespace entries from This PC (compatible with newer Windows 11 builds) and unpins Pictures, Music, and Videos from Quick Access while keeping Desktop, Downloads, and Documents.",
-      "ApplyText": "Cleaning This PC folders and Quick Access media pins",
-      "UndoLabel": "Re-pin Pictures/Music/Videos to Quick Access",
-      "ApplyUndoText": "Re-pinning Pictures/Music/Videos to Quick Access"
+      "Label": "Clean This PC folders, Quick Access media pins & privacy history",
+      "ToolTip": "Removes redundant user folder entries from This PC, unpins Pictures/Music/Videos from Quick Access (keeping Desktop/Downloads/Documents), and disables Show recent files, Show frequently used folders, and Show Office.com files in Folder Options.",
+      "ApplyText": "Cleaning This PC folders, Quick Access media pins, and privacy settings",
+      "UndoLabel": "Restore Quick Access media pins and Explorer privacy settings",
+      "ApplyUndoText": "Restoring Quick Access media pins and Explorer privacy settings"
     },
     "SecurityUpdatesOnly": {
       "Label": "Lock Windows release version (Security & quality updates only, delayed 4 days)",

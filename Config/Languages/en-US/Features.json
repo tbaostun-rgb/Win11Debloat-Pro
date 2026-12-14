@@ -769,7 +769,7 @@
     },
     "DisableFirefoxBloat": {
       "Label": "Debloat Firefox telemetry/Pocket/promos & set Google search",
-      "ToolTip": "Disables Firefox telemetry/studies, Pocket, sponsored New Tab content, and first-run/post-update welcome tabs via official Mozilla policies, sets Simplified Chinese (zh-CN) UI locale and Google as default search engine, and keeps passwords and web compatibility intact.",
+      "ToolTip": "Disables Firefox telemetry/studies, Pocket, New Tab shortcuts/sponsored content, and first-run/post-update welcome tabs via official Mozilla policies, sets Simplified Chinese (zh-CN) UI locale and Google as default search engine, and keeps passwords and web compatibility intact.",
       "ApplyText": "Debloating Firefox and setting Google as default search engine",
       "UndoLabel": "Restore default Firefox search, telemetry, and New Tab policies",
       "ApplyUndoText": "Restoring default Firefox policies"

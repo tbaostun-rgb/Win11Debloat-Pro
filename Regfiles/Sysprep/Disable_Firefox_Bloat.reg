@@ -11,6 +11,7 @@ Windows Registry Editor Version 5.00
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Mozilla\Firefox\FirefoxHome]
 "Pocket"=dword:00000000
 "SponsoredPocket"=dword:00000000
+"TopSites"=dword:00000000
 "SponsoredTopSites"=dword:00000000
 "Highlights"=dword:00000000
 "Snippets"=dword:00000000

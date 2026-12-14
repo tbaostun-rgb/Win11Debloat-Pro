@@ -132,6 +132,7 @@
     },
     "ClearStart": {
       "Label": "Remove all pinned apps from the start menu for this user only",
+      "ToolTip": "Quickly removes all pinned apps from the start menu without uninstalling any apps.",
       "ApplyText": "Removing all pinned apps from the start menu"
     },
     "ClearStartAllUsers": {

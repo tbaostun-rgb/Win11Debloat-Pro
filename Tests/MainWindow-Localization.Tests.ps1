@@ -156,7 +156,7 @@ Describe 'Language changes on existing controls' {
         $disabled.IsChecked = $true
         $disabled.IsEnabled = $false
         $disabled | Add-Member -NotePropertyMembers @{ InitialState = $true; SystemState = $true; DisableWhenApplied = $true }
-        $group = $window.FindName('Group_SearchIconCombo')
+        $group = $window.FindName('Group_ExplorerLocationCombo')
         $group.SelectedIndex = 2
         $group | Add-Member -NotePropertyMembers @{ InitialIndex = 1; SystemIndex = 1 }
         $selectedItem = $group.SelectedItem
@@ -175,7 +175,7 @@ Describe 'Language changes on existing controls' {
             $disabled.ToolTip.Text | Should -Be (Get-Translation -Key 'TweaksAlreadyAppliedTooltip')
             [object]::ReferenceEquals($group.SelectedItem, $selectedItem) | Should -BeTrue
             $group.SelectedIndex | Should -Be 2
-            $selectedItem.Content | Should -Be (Get-GroupValueTranslation -GroupId 'SearchIcon' -FeatureId $script:UiControlMappings['Group_SearchIconCombo'].Values[1].FeatureIds[0])
+            $selectedItem.Content | Should -Be (Get-GroupValueTranslation -GroupId 'ExplorerLocation' -FeatureId $script:UiControlMappings['Group_ExplorerLocationCombo'].Values[1].FeatureIds[0])
             @(Get-PendingTweakActions -Window $window -ShowAppliedTweaksMode $true | ForEach-Object { "$($_.Action):$($_.FeatureId)" } | Sort-Object) | Should -Be $before
             $script:FeatureLabelLookup['DisableTelemetry'] | Should -Be $checkbox.Content
             foreach ($category in $script:CategoryLanguageControls) {

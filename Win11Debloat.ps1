@@ -117,7 +117,9 @@ param (
     [switch]$CreateAdminPowerShellShortcut,
     [switch]$CleanExplorerFolders,
     [switch]$SecurityUpdatesOnly,
-    [switch]$DisableNotificationsAndDnd
+    [switch]$DisableNotificationsAndDnd,
+    [switch]$Disable26H2AIAndOnboarding,
+    [switch]$DisableFolderAutoDiscovery
 )
 
 # Win11Debloat depends on Windows PowerShell 5.1 cmdlets (the Appx module's Get-AppxPackage /

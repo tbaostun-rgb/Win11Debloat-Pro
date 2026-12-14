@@ -753,6 +753,20 @@
       "ApplyText": "正在关闭通知与“请勿打扰”模式并隐藏任务栏通知图标",
       "UndoLabel": "恢复 Windows 通知与任务栏通知图标",
       "ApplyUndoText": "正在恢复 Windows 通知与任务栏通知图标"
+    },
+    "Disable26H2AIAndOnboarding": {
+      "Label": "禁用 Win11 26H2 设置 AI 搜索、Agent 与入门/Copilot 引导",
+      "ToolTip": "通过 26H2 策略禁用“设置”应用中的自然语言 AI 搜索（DisableSettingsAgent）、禁用 Agent Connectors，并阻止“入门（Get Started）”和登录时 Microsoft 365 Copilot 引导弹窗。仅对专业版/企业版/教育版生效。",
+      "ApplyText": "正在禁用 Win11 26H2 设置 AI 搜索、Agent 与入门/Copilot 引导",
+      "UndoLabel": "恢复 Win11 26H2 设置 AI 搜索、Agent 与入门/Copilot 引导",
+      "ApplyUndoText": "正在恢复 Win11 26H2 设置 AI 搜索、Agent 与入门/Copilot 引导"
+    },
+    "DisableFolderAutoDiscovery": {
+      "Label": "禁用资源管理器文件夹自动类型嗅探（大目录秒开提速）",
+      "ToolTip": "将所有文件夹默认设为通用类型（FolderType = NotSpecified），避免打开包含大量图片或文件的目录时因后台扫描类型出现卡顿和绿色加载条。",
+      "ApplyText": "正在禁用资源管理器文件夹自动类型嗅探",
+      "UndoLabel": "恢复资源管理器文件夹自动类型嗅探",
+      "ApplyUndoText": "正在恢复资源管理器文件夹自动类型嗅探"
     }
   },
   "UiGroups": {

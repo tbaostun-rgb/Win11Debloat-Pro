@@ -752,6 +752,20 @@
       "ApplyText": "Disabling notifications, turning off Do Not Disturb, and hiding taskbar bell icon",
       "UndoLabel": "Restore Windows notifications and taskbar bell icon",
       "ApplyUndoText": "Restoring Windows notifications and taskbar bell icon"
+    },
+    "Disable26H2AIAndOnboarding": {
+      "Label": "Disable Win11 26H2 Settings AI search, Agents & Get Started/Copilot prompts",
+      "ToolTip": "Disables Settings natural-language AI search (DisableSettingsAgent), Agent Connectors, Get Started auto-launch/background tasks, and sign-in Microsoft 365 Copilot setup prompts via Windows policies (Pro/Enterprise/Education).",
+      "ApplyText": "Disabling Win11 26H2 Settings AI search, Agents, and onboarding prompts",
+      "UndoLabel": "Restore Win11 26H2 Settings AI search, Agents, and onboarding prompts",
+      "ApplyUndoText": "Restoring Win11 26H2 Settings AI search, Agents, and onboarding prompts"
+    },
+    "DisableFolderAutoDiscovery": {
+      "Label": "Disable File Explorer automatic folder type discovery",
+      "ToolTip": "Sets FolderType to NotSpecified for AllFolders so File Explorer opens large folders with thousands of files or images quickly without scanning folder contents to switch view templates.",
+      "ApplyText": "Disabling File Explorer automatic folder type discovery",
+      "UndoLabel": "Restore File Explorer automatic folder type discovery",
+      "ApplyUndoText": "Restoring File Explorer automatic folder type discovery"
     }
   },
   "UiGroups": {

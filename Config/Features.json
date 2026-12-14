@@ -1307,6 +1307,24 @@
       "RegistryUndoKey": null,
       "MinVersion": null,
       "MaxVersion": null
+    },
+    {
+      "FeatureId": "Disable26H2AIAndOnboarding",
+      "Origin": "Pro",
+      "Category": "AI",
+      "RegistryKey": "Disable_26H2_AI_And_Onboarding.reg",
+      "RegistryUndoKey": "Enable_26H2_AI_And_Onboarding.reg",
+      "MinVersion": 26100,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableFolderAutoDiscovery",
+      "Origin": "Pro",
+      "Category": "File Explorer",
+      "RegistryKey": "Disable_Explorer_Folder_AutoDiscovery.reg",
+      "RegistryUndoKey": "Enable_Explorer_Folder_AutoDiscovery.reg",
+      "MinVersion": null,
+      "MaxVersion": null
     }
   ]
 }

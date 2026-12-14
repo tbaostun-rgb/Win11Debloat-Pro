@@ -119,7 +119,9 @@ param (
     [switch]$CreateAdminPowerShellShortcut,
     [switch]$CleanExplorerFolders,
     [switch]$SecurityUpdatesOnly,
-    [switch]$DisableNotificationsAndDnd
+    [switch]$DisableNotificationsAndDnd,
+    [switch]$Disable26H2AIAndOnboarding,
+    [switch]$DisableFolderAutoDiscovery
 )
 
 # Check if current PowerShell environment is limited by security policies

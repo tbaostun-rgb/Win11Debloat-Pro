@@ -1,0 +1,9 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsAI]
+"DisableSettingsAgent"=dword:00000001
+"ConfigureAgentConnectors"=dword:00000002
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\CloudContent]
+"DisableGetStarted"=dword:00000001
+"DisableCopilotPinScreen"=dword:00000001

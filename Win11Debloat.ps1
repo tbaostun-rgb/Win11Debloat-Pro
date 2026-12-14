@@ -115,6 +115,7 @@ param (
     [switch]$DisableEdgeBloat,
     [switch]$OptimizeVisualEffects,
     [switch]$CreateAdminPowerShellShortcut,
+    [switch]$CreateAdminCmdShortcut,
     [switch]$CleanExplorerFolders,
     [switch]$SecurityUpdatesOnly,
     [switch]$DisableNotificationsAndDnd,

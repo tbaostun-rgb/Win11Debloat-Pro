@@ -732,6 +732,13 @@
       "UndoLabel": "Remove Admin PowerShell desktop shortcut and scheduled task",
       "ApplyUndoText": "Removing Admin PowerShell desktop shortcut and scheduled task"
     },
+    "CreateAdminCmdShortcut": {
+      "Label": "Create UAC-free Admin CMD desktop shortcut",
+      "ToolTip": "Registers an elevated scheduled task (AdminCMD) and places Admin CMD.lnk on your desktop so double-clicking launches an elevated Command Prompt without a UAC prompt (recommended for personal PCs only).",
+      "ApplyText": "Creating Admin CMD desktop shortcut",
+      "UndoLabel": "Remove Admin CMD desktop shortcut and scheduled task",
+      "ApplyUndoText": "Removing Admin CMD desktop shortcut and scheduled task"
+    },
     "CleanExplorerFolders": {
       "Label": "Clean This PC folders, Quick Access media pins & privacy history",
       "ToolTip": "Removes redundant user folder entries from This PC, unpins Pictures/Music/Videos from Quick Access (keeping Desktop/Downloads/Documents), and disables Show recent files, Show frequently used folders, and Show Office.com files in Folder Options.",

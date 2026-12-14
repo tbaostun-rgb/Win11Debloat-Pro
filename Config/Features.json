@@ -1282,6 +1282,15 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "CreateAdminCmdShortcut",
+      "Origin": "Pro",
+      "Category": "System",
+      "RegistryKey": null,
+      "RegistryUndoKey": null,
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "CleanExplorerFolders",
       "Origin": "Pro",
       "Category": "File Explorer",

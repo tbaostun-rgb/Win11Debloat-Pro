@@ -1,12 +1,32 @@
 <#
     .SYNOPSIS
-        Manages a UAC-free Administrator PowerShell desktop shortcut backed by Task Scheduler.
+        Manages UAC-free Administrator shell desktop shortcuts (PowerShell / CMD) backed by Task Scheduler.
 #>
 
-$script:AdminPowerShellTaskName = 'AdminPS'
-$script:AdminPowerShellShortcutFileName = 'Admin PowerShell.lnk'
+$script:AdminShellShortcutSpecs = @{
+    PowerShell = @{
+        TaskName         = 'AdminPS'
+        ShortcutFileName = 'Admin PowerShell.lnk'
+        Executable       = 'powershell.exe'
+        IconLocation     = 'powershell.exe,0'
+        DisplayName      = 'Admin PowerShell'
+        Description      = 'Launch Windows PowerShell as Administrator without UAC prompt'
+    }
+    Cmd = @{
+        TaskName         = 'AdminCMD'
+        ShortcutFileName = 'Admin CMD.lnk'
+        Executable       = 'cmd.exe'
+        IconLocation     = 'cmd.exe,0'
+        DisplayName      = 'Admin CMD'
+        Description      = 'Launch Command Prompt (CMD) as Administrator without UAC prompt'
+    }
+}
 
-function Get-AdminPowerShellTargetContext {
+function Get-AdminShellShortcutContext {
+    param(
+        [Parameter(Mandatory)][string]$ShortcutFileName
+    )
+
     $targetUser = if ($script:Params.ContainsKey('User')) {
         Get-UserName
     }
@@ -46,26 +66,27 @@ function Get-AdminPowerShellTargetContext {
 
     $shortcutPaths = @(
         foreach ($dir in $desktopPaths) {
-            Join-Path $dir $script:AdminPowerShellShortcutFileName
+            Join-Path $dir $ShortcutFileName
         }
     )
 
     return [PSCustomObject]@{
         UserId        = $targetUser
         DesktopPath   = $primaryDesktop
-        ShortcutPath  = if ($primaryDesktop) { Join-Path $primaryDesktop $script:AdminPowerShellShortcutFileName } else { $null }
+        ShortcutPath  = if ($primaryDesktop) { Join-Path $primaryDesktop $ShortcutFileName } else { $null }
         ShortcutPaths = $shortcutPaths
     }
 }
 
-function Remove-AdminPowerShellShortcutArtifacts {
+function Remove-AdminShellShortcutArtifacts {
     param(
+        [Parameter(Mandatory)][string]$TaskName,
         [string[]]$ShortcutPaths = @()
     )
 
-    $existingTask = Get-ScheduledTask -TaskName $script:AdminPowerShellTaskName -ErrorAction SilentlyContinue
+    $existingTask = Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
     if ($existingTask) {
-        Unregister-ScheduledTask -TaskName $script:AdminPowerShellTaskName -Confirm:$false -ErrorAction Stop
+        Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction Stop
     }
 
     foreach ($path in $ShortcutPaths) {
@@ -75,12 +96,16 @@ function Remove-AdminPowerShellShortcutArtifacts {
     }
 }
 
-function Test-AdminPowerShellShortcutPresent {
+function Test-AdminShellShortcutPresent {
+    param(
+        [Parameter(Mandatory)][hashtable]$Spec
+    )
+
     try {
-        $task = Get-ScheduledTask -TaskName $script:AdminPowerShellTaskName -ErrorAction SilentlyContinue
+        $task = Get-ScheduledTask -TaskName $Spec.TaskName -ErrorAction SilentlyContinue
         if (-not $task) { return $false }
 
-        $context = Get-AdminPowerShellTargetContext
+        $context = Get-AdminShellShortcutContext -ShortcutFileName $Spec.ShortcutFileName
         foreach ($path in $context.ShortcutPaths) {
             if (-not [string]::IsNullOrWhiteSpace($path) -and (Test-Path -LiteralPath $path -PathType Leaf)) {
                 return $true
@@ -93,20 +118,24 @@ function Test-AdminPowerShellShortcutPresent {
     }
 }
 
-function Install-AdminPowerShellShortcut {
+function Install-AdminShellShortcut {
+    param(
+        [Parameter(Mandatory)][hashtable]$Spec
+    )
+
     if ($script:Params.ContainsKey('Sysprep')) {
-        Write-Warning "Skipping Admin PowerShell desktop shortcut creation in Sysprep mode."
+        Write-Warning "Skipping $($Spec.DisplayName) desktop shortcut creation in Sysprep mode."
         return $false
     }
 
-    $context = Get-AdminPowerShellTargetContext
+    $context = Get-AdminShellShortcutContext -ShortcutFileName $Spec.ShortcutFileName
     if ([string]::IsNullOrWhiteSpace($context.DesktopPath) -or [string]::IsNullOrWhiteSpace($context.ShortcutPath)) {
-        Write-Warning "Unable to resolve the target Desktop path for Admin PowerShell shortcut."
+        Write-Warning "Unable to resolve the target Desktop path for $($Spec.DisplayName) shortcut."
         return $false
     }
 
     if ($script:Params.ContainsKey('WhatIf')) {
-        Write-Host "[WhatIf] Register scheduled task '$($script:AdminPowerShellTaskName)' for '$($context.UserId)' and create '$($context.ShortcutPath)'" -ForegroundColor Cyan
+        Write-Host "[WhatIf] Register scheduled task '$($Spec.TaskName)' for '$($context.UserId)' and create '$($context.ShortcutPath)'" -ForegroundColor Cyan
         return $true
     }
 
@@ -114,12 +143,12 @@ function Install-AdminPowerShellShortcut {
         New-Item -Path $context.DesktopPath -ItemType Directory -Force | Out-Null
     }
 
-    Remove-AdminPowerShellShortcutArtifacts -ShortcutPaths $context.ShortcutPaths
+    Remove-AdminShellShortcutArtifacts -TaskName $Spec.TaskName -ShortcutPaths $context.ShortcutPaths
 
-    $action = New-ScheduledTaskAction -Execute 'powershell.exe' -WorkingDirectory $context.DesktopPath
+    $action = New-ScheduledTaskAction -Execute $Spec.Executable -WorkingDirectory $context.DesktopPath
     $principal = New-ScheduledTaskPrincipal -UserId $context.UserId -LogonType Interactive -RunLevel Highest
     $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-    Register-ScheduledTask -TaskName $script:AdminPowerShellTaskName -Action $action -Principal $principal -Settings $settings -Force -ErrorAction Stop | Out-Null
+    Register-ScheduledTask -TaskName $Spec.TaskName -Action $action -Principal $principal -Settings $settings -Force -ErrorAction Stop | Out-Null
 
     $wsh = $null
     $shortcut = $null
@@ -127,10 +156,10 @@ function Install-AdminPowerShellShortcut {
         $wsh = New-Object -ComObject WScript.Shell
         $shortcut = $wsh.CreateShortcut($context.ShortcutPath)
         $shortcut.TargetPath = 'schtasks.exe'
-        $shortcut.Arguments = "/run /tn `"$($script:AdminPowerShellTaskName)`""
+        $shortcut.Arguments = "/run /tn `"$($Spec.TaskName)`""
         $shortcut.WindowStyle = 7
-        $shortcut.IconLocation = 'powershell.exe,0'
-        $shortcut.Description = 'Launch Windows PowerShell as Administrator without UAC prompt'
+        $shortcut.IconLocation = $Spec.IconLocation
+        $shortcut.Description = $Spec.Description
         $shortcut.Save()
     }
     finally {
@@ -145,14 +174,42 @@ function Install-AdminPowerShellShortcut {
     return $true
 }
 
-function Uninstall-AdminPowerShellShortcut {
-    $context = Get-AdminPowerShellTargetContext
+function Uninstall-AdminShellShortcut {
+    param(
+        [Parameter(Mandatory)][hashtable]$Spec
+    )
+
+    $context = Get-AdminShellShortcutContext -ShortcutFileName $Spec.ShortcutFileName
 
     if ($script:Params.ContainsKey('WhatIf')) {
-        Write-Host "[WhatIf] Unregister scheduled task '$($script:AdminPowerShellTaskName)' and remove '$($context.ShortcutPath)'" -ForegroundColor Cyan
+        Write-Host "[WhatIf] Unregister scheduled task '$($Spec.TaskName)' and remove '$($context.ShortcutPath)'" -ForegroundColor Cyan
         return $true
     }
 
-    Remove-AdminPowerShellShortcutArtifacts -ShortcutPaths $context.ShortcutPaths
+    Remove-AdminShellShortcutArtifacts -TaskName $Spec.TaskName -ShortcutPaths $context.ShortcutPaths
     return $true
+}
+
+function Test-AdminPowerShellShortcutPresent {
+    return (Test-AdminShellShortcutPresent -Spec $script:AdminShellShortcutSpecs.PowerShell)
+}
+
+function Install-AdminPowerShellShortcut {
+    return (Install-AdminShellShortcut -Spec $script:AdminShellShortcutSpecs.PowerShell)
+}
+
+function Uninstall-AdminPowerShellShortcut {
+    return (Uninstall-AdminShellShortcut -Spec $script:AdminShellShortcutSpecs.PowerShell)
+}
+
+function Test-AdminCmdShortcutPresent {
+    return (Test-AdminShellShortcutPresent -Spec $script:AdminShellShortcutSpecs.Cmd)
+}
+
+function Install-AdminCmdShortcut {
+    return (Install-AdminShellShortcut -Spec $script:AdminShellShortcutSpecs.Cmd)
+}
+
+function Uninstall-AdminCmdShortcut {
+    return (Uninstall-AdminShellShortcut -Spec $script:AdminShellShortcutSpecs.Cmd)
 }

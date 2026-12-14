@@ -733,6 +733,13 @@
       "UndoLabel": "清理管理员 PowerShell 桌面快捷方式与计划任务",
       "ApplyUndoText": "正在移除管理员 PowerShell 桌面快捷方式与计划任务"
     },
+    "CreateAdminCmdShortcut": {
+      "Label": "在桌面创建免 UAC 管理员 CMD 快捷方式",
+      "ToolTip": "注册最高权限计划任务 AdminCMD，并在桌面创建 Admin CMD.lnk 快捷方式，双击可免 UAC 弹窗直接打开管理员命令提示符（仅建议个人常用电脑开启）。",
+      "ApplyText": "正在创建管理员 CMD 桌面快捷方式",
+      "UndoLabel": "清理管理员 CMD 桌面快捷方式与计划任务",
+      "ApplyUndoText": "正在移除管理员 CMD 桌面快捷方式与计划任务"
+    },
     "CleanExplorerFolders": {
       "Label": "清理“此电脑”常用文件夹、快速访问媒体固定及隐私历史记录",
       "ToolTip": "移除“此电脑”中视频、图片、文档、下载、音乐、桌面的多余挂载项，取消快速访问的图片/音乐/视频固定（保留桌面/下载/文档），并关闭文件夹选项中的“显示最近使用的文件”“显示常用文件夹”和“显示来自 Office.com 的文件”。",
